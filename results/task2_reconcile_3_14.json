@@ -39,7 +39,7 @@
   "elevatedAccountsTotal": 14,
   "elevatedAccounts": [
     {
-      "id": "ACC-706712176758",
+      "id": "ACC-OWNER-FILE7",
       "scoreWithoutHours": 100,
       "scoreWithNaiveHours": 100,
       "delta": 0,
@@ -64,7 +64,7 @@
       "nightPointsReceived": 22
     },
     {
-      "id": "ACC-692975286269",
+      "id": "ACC-OWNER-FILE8",
       "scoreWithoutHours": 100,
       "scoreWithNaiveHours": 100,
       "delta": 0,
@@ -89,7 +89,7 @@
       "nightPointsReceived": 22
     },
     {
-      "id": "ACC-766841036560",
+      "id": "ACC-OWNER-FILE9",
       "scoreWithoutHours": 99,
       "scoreWithNaiveHours": 100,
       "delta": 1,

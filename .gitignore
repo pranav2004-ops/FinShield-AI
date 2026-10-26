@@ -28,6 +28,7 @@ Proposed_Data_Randomized_Final/
 data/
 
 # Temporary / Scratch files
+scratch/
 new_file.txt
 carto_test.png
 esri_dark_test.png

@@ -77,9 +77,12 @@ export const DEFAULT_CONFIG = {
     feeRetentionTolerance: 0.35, // Tolerates up to 35% fee retention
   },
 
-  // ── Topological Cycle Detection ──────────────────────────────────────────────
+  // ── Topological Cycle Detection (Stage 2h SCC Guard) ────────────────────────
   cycles: {
     maxCycleLength: 5,
+    minCycleLength: 3,              // Excludes bilateral 2-cycles (A <-> B refunds/corrections) from layering
+    maxSccSize: 50,                 // Suppresses false alarms from large commercial clearing hubs (>50 nodes)
+    requireConsistentAmounts: true, // Prefer time-ordered cycles with consistent pass-through amounts
     weight: 14,
   },
 };

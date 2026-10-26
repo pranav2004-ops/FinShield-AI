@@ -394,6 +394,52 @@ describe("computeCycleParticipationSCC", () => {
     expect(res.participatingNodes.has("OUT")).toBe(false);
     expect(res.stats.cycleNodesCount).toBe(5);
   });
+
+  it("excludes bilateral 2-cycles when minCycleLength is set to 3", () => {
+    // 2-cycle: A <-> B (e.g. merchant refund)
+    // 3-cycle: C -> D -> E -> C (layering ring)
+    const mixed = [
+      { from: "A", to: "B" },
+      { from: "B", to: "A" },
+      { from: "C", to: "D" },
+      { from: "D", to: "E" },
+      { from: "E", to: "C" },
+    ];
+    const res = computeCycleParticipationSCC(mixed, { minCycleLength: 3, includeSelfLoops: false });
+    expect(res.participatingNodes.has("A")).toBe(false);
+    expect(res.participatingNodes.has("B")).toBe(false);
+    expect(res.participatingNodes.has("C")).toBe(true);
+    expect(res.participatingNodes.has("D")).toBe(true);
+    expect(res.participatingNodes.has("E")).toBe(true);
+    expect(res.stats.excluded2CyclesCount).toBe(1);
+    expect(res.stats.cycleNodesCount).toBe(3);
+  });
+
+  it("suppresses oversized commercial clearinghouse SCCs when maxSccSize is exceeded", () => {
+    // Small layering ring of size 4: L1 -> L2 -> L3 -> L4 -> L1
+    const layeringEdges = [
+      { from: "L1", to: "L2" }, { from: "L2", to: "L3" },
+      { from: "L3", to: "L4" }, { from: "L4", to: "L1" },
+    ];
+    // Giant commercial hub of size 10 (all-to-all or ring)
+    const giantEdges = [];
+    for (let i = 0; i < 10; i++) {
+      giantEdges.push({ from: `HUB_${i}`, to: `HUB_${(i + 1) % 10}` });
+    }
+    const combined = [...layeringEdges, ...giantEdges];
+
+    // Cap maxSccSize at 8
+    const res = computeCycleParticipationSCC(combined, { minCycleLength: 3, maxSccSize: 8 });
+    // Layering ring of size 4 is preserved
+    expect(res.participatingNodes.has("L1")).toBe(true);
+    expect(res.participatingNodes.has("L4")).toBe(true);
+    // Commercial hub of size 10 is suppressed
+    expect(res.participatingNodes.has("HUB_0")).toBe(false);
+    expect(res.participatingNodes.has("HUB_9")).toBe(false);
+    expect(res.stats.oversizedSccsCount).toBe(1);
+    expect(res.stats.suppressedNodesCount).toBe(10);
+    expect(res.stats.cycleNodesCount).toBe(4);
+  });
 });
 
 

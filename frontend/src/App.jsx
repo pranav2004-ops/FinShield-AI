@@ -370,7 +370,8 @@ async function analyzeTransactions(rows, onProgress) {
     const avgAmt      = acc.amounts.length > 0 ? acc.amounts.reduce((a,b)=>a+b,0)/acc.amounts.length : 0;
     const isRelayMule = fanOut >= 2 && fanIn >= 1 && acc.sent > 0 && acc.received > 0;
     const isFanOutMule = fanOut >= 3 && acc.sent > 0 && (acc.cryptoExits > 0 || nightRatio > 0.3 || acc.locations.size > 2);
-    const isMuleCandidate = isRelayMule || isFanOutMule;
+    const isStatementOwner = acc.isStatementOwner || (acc.txCount > 5000 && (fanOut > 1000 || fanIn > 1000));
+    const isMuleCandidate = !isStatementOwner && (isRelayMule || isFanOutMule);
 
     let turnaroundMs = null;
     let turnaroundSpeedLabel = "N/A";
@@ -404,6 +405,7 @@ async function analyzeTransactions(rows, onProgress) {
       flags,
       signals:      (riskScore > 0 || !isLarge) ? signals : emptySignals,
       isMule:       isMuleCandidate && (riskLevel === "high" || riskLevel === "critical"),
+      isStatementOwner,
       volumeShare:  Math.round(volumeShare * 100),
       firstIn:      acc.firstIn,
       lastIn:       acc.lastIn,
@@ -2263,7 +2265,7 @@ function RiskAnalysisTab({ analysisResult, setTab }) {
                         </div>
                       </td>
                       <td style={{whiteSpace:"nowrap"}}><Badge type={riskBadgeType(a.riskLevel)}>{riskBadgeLabel(a.riskLevel)}</Badge></td>
-                      <td style={{whiteSpace:"nowrap"}}>{a.isMule?<Badge type="purple">MULE</Badge>:"—"}</td>
+                      <td style={{whiteSpace:"nowrap"}}>{a.isStatementOwner ? <Badge type="blue" style={{fontSize:9,padding:"1px 6px"}}>STATEMENT-HOLDER</Badge> : (a.isMule ? <Badge type="purple">MULE</Badge> : "—")}</td>
                       <td>
                         <div style={{display:"flex",gap:3,flexWrap:"wrap"}}>
                           {a.flags.slice(0,2).map(f=><Badge key={f} type="blue" style={{fontSize:9,padding:"1px 5px"}}>{f}</Badge>)}
@@ -2305,7 +2307,8 @@ function RiskAnalysisTab({ analysisResult, setTab }) {
 
                 <div style={{display:"flex",flexWrap:"wrap",gap:6,marginBottom:14}}>
                   <Badge type={riskBadgeType(detail.riskLevel)}>{riskBadgeLabel(detail.riskLevel)}</Badge>
-                  {detail.isMule&&<Badge type="purple">🎯 MULE CANDIDATE</Badge>}
+                  {detail.isStatementOwner && <Badge type="blue">🏛️ STATEMENT-HOLDER ACCOUNT</Badge>}
+                  {detail.isMule && !detail.isStatementOwner && <Badge type="purple">🎯 MULE CANDIDATE</Badge>}
                 </div>
 
                 <div style={{display:"flex",gap:8,marginBottom:14}}>

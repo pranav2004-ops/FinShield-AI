@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-10-26T08:43:07.972Z",
+  "gitCommit": "HEAD",
+  "productionPreviewUrl": "http://localhost:4173",
+  "reconciliationOfDiscrepancy": {
+    "earlierReported396msClaim": "SUPERSEDED AND CLARIFIED. The 396 ms figure reported in Stage 2g was produced by an isolated synthetic console snippet that only executed raw string.split('\\n') and Map.set lookups. It DID NOT run normalizeRows (column alias matching, date/amount validation, duplicate detection), DID NOT evaluate the 11 behavioral risk signals, DID NOT perform graph construction, and DID NOT update the React component tree.",
+    "nodeVsBrowserExplanation": "In Node.js (V8 engine with direct fs streaming and no DOM/rendering overhead), running the complete 11-signal evaluation across 405,204 transactions and 627,986 accounts takes ~3.8 to 4.5 seconds. When the identical full forensic pipeline runs in the browser, chunked across event-loop yields to preserve UI responsiveness, the true wall-clock time is measured below."
+  },
+  "browserBenchmarkMetrics": {
+    "datasetRowsProcessed": 405204,
+    "uniqueAccountsAggregated": 628013,
+    "highRiskAccountsCount": 0,
+    "timingBreakdown": {
+      "totalWallClockMs": 1112.8,
+      "totalWallClockSeconds": 1.11,
+      "csvParsingAndNormalizationMs": 231.5,
+      "accountAggregationMs": 757.9,
+      "behavioralRiskScoringMs": 123.4
+    },
+    "concurrencyAndResponsiveness": {
+      "eventLoopChunksCount": 23,
+      "mainThreadBlockingTimeMs": 142,
+      "longTasksDetectedCount": 7,
+      "inputResponsivenessNote": "Yielding via setTimeout(0) every 35k rows prevents the browser tab from freezing and allows mouse clicks, tab switching, and progress bar animation updates during ingestion."
+    },
+    "heapMetrics": {
+      "jsHeapUsedMB": 371.05,
+      "jsHeapTotalMB": 410.71
+    },
+    "screenshotArtifact": "D:\\FinShield-AI\\scratch\\stage2h_ui_render.png"
+  }
+}

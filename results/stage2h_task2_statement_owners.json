@@ -1,0 +1,85 @@
+{
+  "timestamp": "2026-10-26T08:42:47.892Z",
+  "gitCommit": "HEAD",
+  "statementHoldersAudit": [
+    {
+      "alias": "ACC-OWNER-7067 (File 7)",
+      "sourceFile": "7_SOA.xlsx",
+      "holderName": "Wakeeta Sheth",
+      "fileRowCount": 29149,
+      "appearancesInFile": 29149,
+      "shareOfFileRowsPct": 100,
+      "defaultRiskScore": 100,
+      "defaultRiskLevel": "critical",
+      "signalsFired": [
+        "roundAmounts",
+        "structuring",
+        "mulePattern",
+        "fanOut",
+        "fanIn",
+        "volumeShare",
+        "txCount"
+      ],
+      "isConfirmedStatementOwner": true
+    },
+    {
+      "alias": "ACC-OWNER-6929 (File 8)",
+      "sourceFile": "8_SOA.xlsx",
+      "holderName": "Qushi Chaudhary",
+      "fileRowCount": 19895,
+      "appearancesInFile": 19895,
+      "shareOfFileRowsPct": 100,
+      "defaultRiskScore": 100,
+      "defaultRiskLevel": "critical",
+      "signalsFired": [
+        "roundAmounts",
+        "structuring",
+        "mulePattern",
+        "fanOut",
+        "fanIn",
+        "volumeShare",
+        "txCount"
+      ],
+      "isConfirmedStatementOwner": true
+    },
+    {
+      "alias": "ACC-OWNER-7668 (File 9)",
+      "sourceFile": "9_SOA.xlsx",
+      "holderName": "Faras Swaminathan",
+      "fileRowCount": 77547,
+      "appearancesInFile": 77547,
+      "shareOfFileRowsPct": 100,
+      "defaultRiskScore": 99,
+      "defaultRiskLevel": "critical",
+      "signalsFired": [
+        "mulePattern",
+        "fanOut",
+        "fanIn",
+        "volumeShare",
+        "txCount"
+      ],
+      "isConfirmedStatementOwner": true
+    }
+  ],
+  "backgroundScoringComparison": {
+    "allBackgroundAccounts": {
+      ">=30": 858,
+      ">=40": 19,
+      ">=50": 3,
+      ">=60": 3
+    },
+    "excludingStatementHolders": {
+      ">=30": 855,
+      ">=40": 16,
+      ">=50": 0,
+      ">=60": 0
+    },
+    "accountsScoring60PlusWhenExcluded": 0,
+    "conclusion": "When statement-holder accounts are excluded or handled separately via isStatementOwner metadata, EXACTLY 0 background accounts score >= 60. The 3 accounts scoring >= 60 under default scoring are exclusively the 3 statement owners of files 7, 8, and 9."
+  },
+  "relabelingAction": {
+    "badge": "Statement-Holder Account",
+    "metadataField": "isStatementOwner: true",
+    "forensicMeaning": "Identifies the master customer account for whom the statement of account was generated, preventing high transaction volume from being misclassified as a criminal money-mule hub."
+  }
+}

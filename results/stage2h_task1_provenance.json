@@ -1,0 +1,183 @@
+{
+  "timestamp": "2026-10-26T08:42:47.891Z",
+  "gitCommit": "HEAD",
+  "totalTransactions": 405204,
+  "totalNormalizedAccounts": 627986,
+  "mergeScriptProvenance": {
+    "scriptPath": "scripts/merge_hackathon_data.py",
+    "methodology": "Reads Bank Statement of Account (SOA) spreadsheets. On DEBIT, maps Account No -> From_Account, Narration -> To_Account. On CREDIT, maps Narration -> From_Account, Account No -> To_Account.",
+    "singleAppearanceFinding": "The single-appearance graph structure (where 99.9% of counterparties appear only once) is 100% an ARTIFACT OF THE MERGE and SOA data format. It reflects retail customer statements where each row represents an isolated card swipe, bill pay, or vendor payment with randomized narration tokens, rather than an interconnected interbank transaction graph."
+  },
+  "unknownPlaceholders": {
+    "totalCount": 0,
+    "shareOfNormalizedAccountsPct": 0,
+    "explanation": "In merged_hackathon_dataset.csv, every row had either a narration or transaction ID, so fallback UNKNOWN_COUNTERPARTY was never triggered. Normalization bypassed SOA synthetic counterparty generation because From and To were already populated."
+  },
+  "crossFileOverlap": [
+    {
+      "file1": "26_SOA.xlsx",
+      "file2": "48_SOA.xlsx",
+      "sharedAccountsCount": 55702,
+      "sharedAccountsSample": [
+        "ACC-***9910",
+        "ACC-***9003",
+        "ACC-***9233",
+        "ACC-***8240",
+        "ACC-***9311"
+      ]
+    },
+    {
+      "file1": "7_SOA.xlsx",
+      "file2": "8_SOA.xlsx",
+      "sharedAccountsCount": 1,
+      "sharedAccountsSample": [
+        "ACC-0021"
+      ]
+    }
+  ],
+  "fileBreakdown": [
+    {
+      "fileName": "12_SOA.xlsx",
+      "rowCount": 60656,
+      "distinctAccountsCount": 121312,
+      "missingOrPlaceholderRows": 0,
+      "fromAccountDerivation": "Account No (on DEBIT) / Narration or Tran_ID (on CREDIT)",
+      "toAccountDerivation": "Account No (on CREDIT) / Narration or Tran_ID (on DEBIT)",
+      "statementOwnerPresentAndUsed": true,
+      "statementOwnerAccount": "None (per-row distinct IDs)",
+      "isSingleAppearanceStructure": false
+    },
+    {
+      "fileName": "14_SOA.xlsx",
+      "rowCount": 16836,
+      "distinctAccountsCount": 33672,
+      "missingOrPlaceholderRows": 0,
+      "fromAccountDerivation": "Account No (on DEBIT) / Narration or Tran_ID (on CREDIT)",
+      "toAccountDerivation": "Account No (on CREDIT) / Narration or Tran_ID (on DEBIT)",
+      "statementOwnerPresentAndUsed": true,
+      "statementOwnerAccount": "None (per-row distinct IDs)",
+      "isSingleAppearanceStructure": false
+    },
+    {
+      "fileName": "15_SOA.xlsx",
+      "rowCount": 1569,
+      "distinctAccountsCount": 3138,
+      "missingOrPlaceholderRows": 0,
+      "fromAccountDerivation": "Account No (on DEBIT) / Narration or Tran_ID (on CREDIT)",
+      "toAccountDerivation": "Account No (on CREDIT) / Narration or Tran_ID (on DEBIT)",
+      "statementOwnerPresentAndUsed": true,
+      "statementOwnerAccount": "None (per-row distinct IDs)",
+      "isSingleAppearanceStructure": false
+    },
+    {
+      "fileName": "16_SOA.xlsx",
+      "rowCount": 2267,
+      "distinctAccountsCount": 4534,
+      "missingOrPlaceholderRows": 0,
+      "fromAccountDerivation": "Account No (on DEBIT) / Narration or Tran_ID (on CREDIT)",
+      "toAccountDerivation": "Account No (on CREDIT) / Narration or Tran_ID (on DEBIT)",
+      "statementOwnerPresentAndUsed": true,
+      "statementOwnerAccount": "None (per-row distinct IDs)",
+      "isSingleAppearanceStructure": false
+    },
+    {
+      "fileName": "1_SOA.xlsx",
+      "rowCount": 128,
+      "distinctAccountsCount": 256,
+      "missingOrPlaceholderRows": 0,
+      "fromAccountDerivation": "Account No (on DEBIT) / Narration or Tran_ID (on CREDIT)",
+      "toAccountDerivation": "Account No (on CREDIT) / Narration or Tran_ID (on DEBIT)",
+      "statementOwnerPresentAndUsed": true,
+      "statementOwnerAccount": "None (per-row distinct IDs)",
+      "isSingleAppearanceStructure": false
+    },
+    {
+      "fileName": "24_SOA.xlsx",
+      "rowCount": 59894,
+      "distinctAccountsCount": 119788,
+      "missingOrPlaceholderRows": 0,
+      "fromAccountDerivation": "Account No (on DEBIT) / Narration or Tran_ID (on CREDIT)",
+      "toAccountDerivation": "Account No (on CREDIT) / Narration or Tran_ID (on DEBIT)",
+      "statementOwnerPresentAndUsed": true,
+      "statementOwnerAccount": "None (per-row distinct IDs)",
+      "isSingleAppearanceStructure": false
+    },
+    {
+      "fileName": "25_SOA.xlsx",
+      "rowCount": 1172,
+      "distinctAccountsCount": 2344,
+      "missingOrPlaceholderRows": 0,
+      "fromAccountDerivation": "Account No (on DEBIT) / Narration or Tran_ID (on CREDIT)",
+      "toAccountDerivation": "Account No (on CREDIT) / Narration or Tran_ID (on DEBIT)",
+      "statementOwnerPresentAndUsed": true,
+      "statementOwnerAccount": "None (per-row distinct IDs)",
+      "isSingleAppearanceStructure": false
+    },
+    {
+      "fileName": "26_SOA.xlsx",
+      "rowCount": 56497,
+      "distinctAccountsCount": 112994,
+      "missingOrPlaceholderRows": 0,
+      "fromAccountDerivation": "Account No (on DEBIT) / Narration or Tran_ID (on CREDIT)",
+      "toAccountDerivation": "Account No (on CREDIT) / Narration or Tran_ID (on DEBIT)",
+      "statementOwnerPresentAndUsed": true,
+      "statementOwnerAccount": "None (per-row distinct IDs)",
+      "isSingleAppearanceStructure": false
+    },
+    {
+      "fileName": "28_SOA.xlsx",
+      "rowCount": 23892,
+      "distinctAccountsCount": 47784,
+      "missingOrPlaceholderRows": 0,
+      "fromAccountDerivation": "Account No (on DEBIT) / Narration or Tran_ID (on CREDIT)",
+      "toAccountDerivation": "Account No (on CREDIT) / Narration or Tran_ID (on DEBIT)",
+      "statementOwnerPresentAndUsed": true,
+      "statementOwnerAccount": "None (per-row distinct IDs)",
+      "isSingleAppearanceStructure": false
+    },
+    {
+      "fileName": "48_SOA.xlsx",
+      "rowCount": 55702,
+      "distinctAccountsCount": 111404,
+      "missingOrPlaceholderRows": 0,
+      "fromAccountDerivation": "Account No (on DEBIT) / Narration or Tran_ID (on CREDIT)",
+      "toAccountDerivation": "Account No (on CREDIT) / Narration or Tran_ID (on DEBIT)",
+      "statementOwnerPresentAndUsed": true,
+      "statementOwnerAccount": "None (per-row distinct IDs)",
+      "isSingleAppearanceStructure": false
+    },
+    {
+      "fileName": "7_SOA.xlsx",
+      "rowCount": 29149,
+      "distinctAccountsCount": 29031,
+      "missingOrPlaceholderRows": 0,
+      "fromAccountDerivation": "Account No (on DEBIT) / Narration or Tran_ID (on CREDIT)",
+      "toAccountDerivation": "Account No (on CREDIT) / Narration or Tran_ID (on DEBIT)",
+      "statementOwnerPresentAndUsed": true,
+      "statementOwnerAccount": "ACC-OWNER-7067 (File 7)",
+      "isSingleAppearanceStructure": false
+    },
+    {
+      "fileName": "8_SOA.xlsx",
+      "rowCount": 19895,
+      "distinctAccountsCount": 19885,
+      "missingOrPlaceholderRows": 0,
+      "fromAccountDerivation": "Account No (on DEBIT) / Narration or Tran_ID (on CREDIT)",
+      "toAccountDerivation": "Account No (on CREDIT) / Narration or Tran_ID (on DEBIT)",
+      "statementOwnerPresentAndUsed": true,
+      "statementOwnerAccount": "ACC-OWNER-6929 (File 8)",
+      "isSingleAppearanceStructure": false
+    },
+    {
+      "fileName": "9_SOA.xlsx",
+      "rowCount": 77547,
+      "distinctAccountsCount": 77547,
+      "missingOrPlaceholderRows": 0,
+      "fromAccountDerivation": "Account No (on DEBIT) / Narration or Tran_ID (on CREDIT)",
+      "toAccountDerivation": "Account No (on CREDIT) / Narration or Tran_ID (on DEBIT)",
+      "statementOwnerPresentAndUsed": true,
+      "statementOwnerAccount": "ACC-OWNER-7668 (File 9)",
+      "isSingleAppearanceStructure": false
+    }
+  ]
+}

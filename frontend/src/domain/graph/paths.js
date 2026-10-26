@@ -122,7 +122,8 @@ export function getNeighbors(nodeId, edges, cap = MAX_NEIGHBORS) {
  * @param {number} [maxDepth=5]
  * @returns {Array<string[]>}
  */
-export function detectCycles(nodeId, edges, maxDepth = 5) {
+export function detectCycles(nodeId, edges, maxDepth = 5, options = {}) {
+  const minCycleLength = options.minCycleLength ?? 2;
   const cycles = [];
   const truncatedNodes = new Set();
 
@@ -171,17 +172,19 @@ export function detectCycles(nodeId, edges, maxDepth = 5) {
     return sorted;
   }
 
-  // 1. Direct 2-hop round trips first (capped at MAX_NEIGHBORS)
+  // 1. Direct 2-hop round trips first (capped at MAX_NEIGHBORS) - only if minCycleLength <= 2
   const directNeighbors = getDeterministicNeighbors(nodeId);
-  for (const n of directNeighbors) {
-    const returnNeighbors = getDeterministicNeighbors(n);
-    if (returnNeighbors.includes(nodeId)) {
-      cycles.push([nodeId, n, nodeId]);
-      if (cycles.length >= 20) {
-        cycles.truncated = truncatedNodes.size > 0;
-        cycles.truncatedCount = truncatedNodes.size;
-        cycles.truncatedNodes = Array.from(truncatedNodes);
-        return cycles;
+  if (minCycleLength <= 2) {
+    for (const n of directNeighbors) {
+      const returnNeighbors = getDeterministicNeighbors(n);
+      if (returnNeighbors.includes(nodeId)) {
+        cycles.push([nodeId, n, nodeId]);
+        if (cycles.length >= 20) {
+          cycles.truncated = truncatedNodes.size > 0;
+          cycles.truncatedCount = truncatedNodes.size;
+          cycles.truncatedNodes = Array.from(truncatedNodes);
+          return cycles;
+        }
       }
     }
   }
@@ -194,7 +197,7 @@ export function detectCycles(nodeId, edges, maxDepth = 5) {
     const neighbors = getDeterministicNeighbors(curr);
     for (const next of neighbors) {
       if (next === nodeId) {
-        if (path.length >= 3) {
+        if (path.length >= Math.max(3, minCycleLength)) {
           cycles.push([...path, nodeId]);
           if (cycles.length >= 20) return;
         }
@@ -241,7 +244,11 @@ export function detectCycles(nodeId, edges, maxDepth = 5) {
  *   stats: { totalNodes: number, sccCount: number, cycleNodesCount: number }
  * }}
  */
-export function computeCycleParticipationSCC(edges) {
+export function computeCycleParticipationSCC(edges, options = {}) {
+  const minCycleLength = options.minCycleLength ?? 2;
+  const maxSccSize = options.maxSccSize ?? Infinity;
+  const includeSelfLoops = options.includeSelfLoops ?? true;
+
   const adj = new Map();
   const allNodes = new Set();
   const selfLoops = new Set();
@@ -277,7 +284,7 @@ export function computeCycleParticipationSCC(edges) {
   const onStack = new Set();
   const S = [];
   const sccs = [];
-  const participatingNodes = new Set(selfLoops);
+  const participatingNodes = new Set(includeSelfLoops ? selfLoops : []);
   let idx = 0;
 
   for (const node of allNodes) {
@@ -321,11 +328,6 @@ export function computeCycleParticipationSCC(edges) {
           } while (w !== u);
 
           sccs.push(scc);
-          if (scc.length > 1) {
-            for (let i = 0; i < scc.length; i++) {
-              participatingNodes.add(scc[i]);
-            }
-          }
         }
 
         if (callStack.length > 0) {
@@ -333,6 +335,34 @@ export function computeCycleParticipationSCC(edges) {
           lowlink.set(parent.u, Math.min(lowlink.get(parent.u), lowlink.get(u)));
         }
       }
+    }
+  }
+
+  // Evaluate SCCs against SCC guard parameters (minCycleLength, maxSccSize)
+  let oversizedSccsCount = 0;
+  let suppressedNodesCount = 0;
+  let excluded2CyclesCount = 0;
+  const sccSizeCounts = {};
+
+  for (let s = 0; s < sccs.length; s++) {
+    const scc = sccs[s];
+    const sccSize = scc.length;
+    sccSizeCounts[sccSize] = (sccSizeCounts[sccSize] || 0) + 1;
+
+    if (sccSize < minCycleLength) {
+      if (sccSize === 2) excluded2CyclesCount++;
+      continue;
+    }
+
+    if (sccSize > maxSccSize) {
+      oversizedSccsCount++;
+      suppressedNodesCount += sccSize;
+      continue;
+    }
+
+    // SCC passes minCycleLength and maxSccSize guards
+    for (let i = 0; i < sccSize; i++) {
+      participatingNodes.add(scc[i]);
     }
   }
 
@@ -344,6 +374,10 @@ export function computeCycleParticipationSCC(edges) {
       totalNodes: allNodes.size,
       sccCount: sccs.length,
       cycleNodesCount: participatingNodes.size,
+      oversizedSccsCount,
+      suppressedNodesCount,
+      excluded2CyclesCount,
+      sccSizeCounts,
     },
   };
 }

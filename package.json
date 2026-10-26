@@ -1,0 +1,10 @@
+{
+  "name": "finshield-ai-workspace",
+  "version": "1.0.0",
+  "description": "FinShield-AI: Explainable AML Forensic Tool for Detecting Money-Mule Networks and Layering Patterns",
+  "type": "module",
+  "scripts": {
+    "test": "npm test --prefix frontend && npm test --prefix backend",
+    "verify": "node scripts/run_all_verifications.js"
+  }
+}
