@@ -35,6 +35,17 @@ npm install
 npm start
 ```
 
+### 3. Docker Deployment (Single Command)
+```bash
+# Build and launch unified stack (Frontend + Backend on port 3001)
+docker compose up --build
+
+# Or run standalone container
+docker build -t finshield-ai .
+docker run -p 3001:3001 finshield-ai
+```
+Open **[http://localhost:3001/](http://localhost:3001/)** in your browser.
+
 ---
 
 ## 🧪 Test Suites

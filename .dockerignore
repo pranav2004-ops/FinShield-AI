@@ -1,0 +1,47 @@
+# Version control & OS metadata
+.git/
+.gitignore
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies & package caches
+node_modules/
+*/node_modules/
+.npm/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build outputs & caches
+dist/
+*/dist/
+dist-ssr/
+.vite/
+*/.vite/
+
+# Environments & secrets (CRITICAL: never bake into container image)
+.env
+.env.*
+*.env
+*.env.*
+!backend/.env.example
+!frontend/.env.example
+
+# Large datasets, raw statement sheets & scratch files
+*.xlsx
+*.xls
+~$*.xlsx
+~$*.xls
+*.csv
+Proposed_Data_Randomized_Final/
+data/
+scratch/
+results/
+*.log
+
+# Subagent & temporary backup files
+.agents/
+FinShield-AI/
+*-backup.md
