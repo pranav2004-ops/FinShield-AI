@@ -208,7 +208,7 @@ ${mockAnalysisResult.risky.slice(0, 5).map(a => `- ${a.id}: score ${a.riskScore}
 describe("Account ID Aliasing — Zero-PII Gemini Protection (Stage 2a-fix)", () => {
   it("anonymizes real account IDs in prompts to synthetic tokens", () => {
     const aliaser = createAccountAliaser();
-    const realId = "ACC-706712176758";
+    const realId = "ACC-888812345678";
     const alias = aliaser.getAlias(realId);
 
     expect(alias).toMatch(/^ANON-ACC-\d{3}$/);
@@ -218,12 +218,12 @@ describe("Account ID Aliasing — Zero-PII Gemini Protection (Stage 2a-fix)", ()
 
   it("anonymizes account IDs embedded in user chat queries before transmission", () => {
     const aliaser = createAccountAliaser();
-    aliaser.getAlias("ACC-706712176758");
+    aliaser.getAlias("ACC-888812345678");
 
-    const query = "Please analyze transactions for ACC-706712176758 and tell me if it is a mule.";
+    const query = "Please analyze transactions for ACC-888812345678 and tell me if it is a mule.";
     const anonymized = aliaser.anonymizeText(query);
 
-    expect(anonymized).not.toContain("ACC-706712176758");
+    expect(anonymized).not.toContain("ACC-888812345678");
     expect(anonymized).toContain("ANON-ACC-001");
   });
 
@@ -240,10 +240,10 @@ describe("Account ID Aliasing — Zero-PII Gemini Protection (Stage 2a-fix)", ()
 
   it("translates aliases back into real account IDs in Gemini completions for UI display", () => {
     const aliaser = createAccountAliaser();
-    const realId = "ACC-706712176758";
+    const realId = "ACC-888812345678";
     const alias = aliaser.getAlias(realId);
 
-    const modelResponse = `Forensic assessment for ${alias}: Account exhibits high pass-through velocity and acts as a central clearing hub. Recommend placing hold on ${alias}.`;
+    const modelResponse = `Forensic assessment for ${alias}: Account exhibits high pass-through velocity and acts as a statement-holder conduit. Recommend placing hold on ${alias}.`;
     const deanonymized = aliaser.deanonymizeText(modelResponse);
 
     expect(deanonymized).not.toContain(alias);
@@ -291,10 +291,10 @@ describe("Account ID Aliasing — Zero-PII Gemini Protection (Stage 2a-fix)", ()
 
   it("anonymizes irregular account ID forms (no hyphen, underscore, lowercase) and crypto addresses", () => {
     const aliaser = createAccountAliaser();
-    const text = "Found transfers between ACC706712176758, ACC_998877, acc-443322, and exit to CRYPTO-0x71C990.";
+    const text = "Found transfers between ACC888812345678, ACC_998877, acc-443322, and exit to CRYPTO-0x71C990.";
     const anonymized = aliaser.anonymizeText(text);
 
-    expect(anonymized).not.toContain("ACC706712176758");
+    expect(anonymized).not.toContain("ACC888812345678");
     expect(anonymized).not.toContain("ACC_998877");
     expect(anonymized).not.toContain("acc-443322");
     expect(anonymized).not.toContain("CRYPTO-0x71C990");
@@ -305,16 +305,16 @@ describe("Account ID Aliasing — Zero-PII Gemini Protection (Stage 2a-fix)", ()
   });
 
   it("handles exact matching against known IDs and preserves words like account, access, accuracy", () => {
-    const knownIds = ["ACC-706712176758", "ACC-692975286269"];
+    const knownIds = ["ACC-888812345678", "ACC-777712345678"];
     const aliaser = createAccountAliaser(knownIds);
 
-    const investigatorChat = "This account has high access accuracy. Please verify ACC-706712176758 and its counterparty ACC-692975286269.";
+    const investigatorChat = "This account has high access accuracy. Please verify ACC-888812345678 and its counterparty ACC-777712345678.";
     const anonymized = aliaser.anonymizeText(investigatorChat);
 
     // English words preserved intact
     expect(anonymized).toContain("This account has high access accuracy.");
-    expect(anonymized).not.toContain("ACC-706712176758");
-    expect(anonymized).not.toContain("ACC-692975286269");
+    expect(anonymized).not.toContain("ACC-888812345678");
+    expect(anonymized).not.toContain("ACC-777712345678");
     expect(anonymized).toContain("ANON-ACC-001");
     expect(anonymized).toContain("ANON-ACC-002");
 

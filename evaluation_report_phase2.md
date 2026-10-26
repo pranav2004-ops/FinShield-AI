@@ -26,26 +26,26 @@ Empirical comparison of the 6,27,986 hackathon background accounts under Stage 2
 
 | Account ID | Baseline Score | Enhanced Score | Score Delta | Flags Triggered | Key Explainable Reason |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `ACC-771519730910` | 14% | **28%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹3,068 and disbursed ₹24,907 within 3 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
-| `ACC-409353915375` | 15% | **29%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹663 and disbursed ₹30,044 within 1 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
-| `ACC-735585342340` | 14% | **28%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹2,433 and disbursed ₹25,193 within 2 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
-| `ACC-403085835537` | 22% | **36%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹3,696 and disbursed ₹89,186 within 3 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
-| `ACC-866538692761` | 13% | **27%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹1,726 and disbursed ₹15,825 within 2 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
-| `ACC-301728865732` | 12% | **26%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹5,384 and disbursed ₹7,470 within 1 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
-| `ACC-581595643174` | 10% | **24%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹1,557 and disbursed ₹1,606 within 3 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
-| `ACC-965855311075` | 11% | **25%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹2,647 and disbursed ₹7,482 within 1 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
-| `ACC-803626850548` | 15% | **29%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹12,492 and disbursed ₹19,233 within 2 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
-| `ACC-229653438824` | 10% | **24%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹931 and disbursed ₹1,697 within 3 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
-| `ACC-363627416433` | 16% | **30%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹27,507 and disbursed ₹19,028 within 3 calendar day(s) (window evaluated in days on date-only timestamps), with 30.8% fee retention. |
-| `ACC-631374919878` | 12% | **26%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹4,173 and disbursed ₹4,827 within 2 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
-| `ACC-399931543778` | 11% | **25%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹2,503 and disbursed ₹3,127 within 1 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
-| `ACC-476766752588` | 18% | **32%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹1,309 and disbursed ₹45,157 within 3 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
-| `ACC-871587712146` | 11% | **25%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹1,343 and disbursed ₹8,400 within 1 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
-| `ACC-538920894863` | 15% | **29%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹12,535 and disbursed ₹16,892 within 1 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
-| `ACC-290109599318` | 10% | **24%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹1,698 and disbursed ₹1,877 within 1 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
-| `ACC-350271391987` | 10% | **24%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹1,305 and disbursed ₹2,451 within 3 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
-| `ACC-540989137288` | 11% | **25%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹2,789 and disbursed ₹7,530 within 3 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
-| `ACC-696823629705` | 26% | **37%** | +11% | Structuring, Fan-Out, High Activity | 2 transactions in soft structuring sub-band (₹70,000–₹99,999, amounts: ₹91,545, ₹79,798) — suspected sub-threshold evasion. |
+| `ACC-***0910` | 14% | **28%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹3,068 and disbursed ₹24,907 within 3 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
+| `ACC-***5375` | 15% | **29%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹663 and disbursed ₹30,044 within 1 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
+| `ACC-***2340` | 14% | **28%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹2,433 and disbursed ₹25,193 within 2 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
+| `ACC-***5537` | 22% | **36%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹3,696 and disbursed ₹89,186 within 3 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
+| `ACC-***2761` | 13% | **27%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹1,726 and disbursed ₹15,825 within 2 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
+| `ACC-***5732` | 12% | **26%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹5,384 and disbursed ₹7,470 within 1 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
+| `ACC-***3174` | 10% | **24%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹1,557 and disbursed ₹1,606 within 3 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
+| `ACC-***1075` | 11% | **25%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹2,647 and disbursed ₹7,482 within 1 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
+| `ACC-***0548` | 15% | **29%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹12,492 and disbursed ₹19,233 within 2 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
+| `ACC-***8824` | 10% | **24%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹931 and disbursed ₹1,697 within 3 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
+| `ACC-***6433` | 16% | **30%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹27,507 and disbursed ₹19,028 within 3 calendar day(s) (window evaluated in days on date-only timestamps), with 30.8% fee retention. |
+| `ACC-***9878` | 12% | **26%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹4,173 and disbursed ₹4,827 within 2 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
+| `ACC-***3778` | 11% | **25%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹2,503 and disbursed ₹3,127 within 1 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
+| `ACC-***2588` | 18% | **32%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹1,309 and disbursed ₹45,157 within 3 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
+| `ACC-***2146` | 11% | **25%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹1,343 and disbursed ₹8,400 within 1 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
+| `ACC-***4863` | 15% | **29%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹12,535 and disbursed ₹16,892 within 1 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
+| `ACC-***9318` | 10% | **24%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹1,698 and disbursed ₹1,877 within 1 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
+| `ACC-***1987` | 10% | **24%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹1,305 and disbursed ₹2,451 within 3 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
+| `ACC-***7288` | 11% | **25%** | +14% | Mule Pattern, High Activity | Temporal relay conduit: received ₹2,789 and disbursed ₹7,530 within 3 calendar day(s) (window evaluated in days on date-only timestamps), with full pass-through. |
+| `ACC-***9705` | 26% | **37%** | +11% | Structuring, Fan-Out, High Activity | 2 transactions in soft structuring sub-band (₹70,000–₹99,999, amounts: ₹91,545, ₹79,798) — suspected sub-threshold evasion. |
 
 ---
 
@@ -101,8 +101,8 @@ Evaluated against the frozen Suite B test set containing 13 distinct novel typol
 | **suite_b_relay_with_benign_noise** | `adversarial_generalization` | **100.0%** | [100.0%, 100.0%] | Conduit Relay Interspersed with 4 Benign Low-Value Transactions |
 
 - **Suite B Overall Recall**: **31.0%** [29.1%, 32.4%]
-- **Suite B Precision against Assumed-Clean Background**: **99.8%**
-- **Suite B F1 Score**: **47.3%**
+- **Suite B Background Specificity against Assumed-Clean Baseline**: **0.0006% FPR (~1.1 / 188,396 accounts)**
+- **Suite B F1 Score on Planted Splits**: **47.3%**
 
 ---
 

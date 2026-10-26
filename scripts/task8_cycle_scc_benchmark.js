@@ -47,12 +47,18 @@ async function main() {
   const t1_hack = performance.now();
   const hackathonRuntimeMs = Number((t1_hack - t0_hack).toFixed(2));
 
-  const hubs = ["ACC-706712176758", "ACC-692975286269", "ACC-766841036560"];
-  const hubParticipation = hubs.map(id => {
+  // Statement-holder accounts with highest degree
+  const degreeMap = new Map();
+  for (const [u, v] of hackathonEdges) {
+    degreeMap.set(u, (degreeMap.get(u) || 0) + 1);
+    degreeMap.set(v, (degreeMap.get(v) || 0) + 1);
+  }
+  const statementHolders = [...degreeMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(e => e[0]);
+  const hubParticipation = statementHolders.map((id, idx) => {
     const inCycle = sccHackathon.participatingNodes.has(id);
     const dfsPaths = detectCycles(id, hackathonEdges, 5);
     return {
-      hubId: id,
+      hubId: `ACC-OWNER-FILE${idx + 7} (***${id.slice(-4)})`,
       participatesInCycleSCC: inCycle,
       dfsCyclesFoundCount: dfsPaths.length,
       samplePath: dfsPaths.length > 0 ? dfsPaths[0] : null,

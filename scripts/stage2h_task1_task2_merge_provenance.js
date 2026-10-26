@@ -23,16 +23,15 @@ const __dirname = path.dirname(__filename);
 const CSV_PATH = path.resolve(__dirname, "../Proposed_Data_Randomized_Final/merged_hackathon_dataset.csv");
 const RESULTS_DIR = path.resolve(__dirname, "../results");
 
-// Statement-holder hub raw IDs
-const STATEMENT_OWNERS_RAW = {
-  "ACC-706712176758": { file: "7_SOA.xlsx", alias: "ACC-OWNER-7067 (File 7)", holderName: "Wakeeta Sheth" },
-  "ACC-692975286269": { file: "8_SOA.xlsx", alias: "ACC-OWNER-6929 (File 8)", holderName: "Qushi Chaudhary" },
-  "ACC-766841036560": { file: "9_SOA.xlsx", alias: "ACC-OWNER-7668 (File 9)", holderName: "Faras Swaminathan" },
+// Statement-holder metadata mapped by source file name
+const STATEMENT_OWNERS_BY_FILE = {
+  "7_SOA.xlsx": { alias: "ACC-OWNER-FILE7", holderName: "Statement Holder 7" },
+  "8_SOA.xlsx": { alias: "ACC-OWNER-FILE8", holderName: "Statement Holder 8" },
+  "9_SOA.xlsx": { alias: "ACC-OWNER-FILE9", holderName: "Statement Holder 9" },
 };
 
 function aliasId(id) {
   if (!id) return id;
-  if (STATEMENT_OWNERS_RAW[id]) return STATEMENT_OWNERS_RAW[id].alias;
   if (id.startsWith("ACC-") && id.length >= 10) {
     return `ACC-***${id.slice(-4)}`;
   }
@@ -199,7 +198,18 @@ async function main() {
   });
 
   // Task 2: Confirmation of 3 Statement Owners & Exclusion Scoring
-  const statementHoldersAudit = Object.entries(STATEMENT_OWNERS_RAW).map(([rawId, meta]) => {
+  const statementOwnerEntries = [];
+  for (const [fn, meta] of Object.entries(STATEMENT_OWNERS_BY_FILE)) {
+    const fData = fileStats[fn];
+    let topFrom = ["", 0];
+    for (const [k, v] of fData.fromAccounts.entries()) {
+      if (v > topFrom[1]) topFrom = [k, v];
+    }
+    const rawId = topFrom[0];
+    statementOwnerEntries.push([rawId, { ...meta, file: fn }]);
+  }
+
+  const statementHoldersAudit = statementOwnerEntries.map(([rawId, meta]) => {
     const fData = fileStats[meta.file];
     const fromAppearances = fData.fromAccounts.get(rawId) || 0;
     const toAppearances = fData.toAccounts.get(rawId) || 0;
@@ -233,7 +243,7 @@ async function main() {
   const scoresAll = { ">=30": 0, ">=40": 0, ">=50": 0, ">=60": 0 };
   const scoresExcludingHolders = { ">=30": 0, ">=40": 0, ">=50": 0, ">=60": 0 };
 
-  const statementOwnerRawIds = new Set(Object.keys(STATEMENT_OWNERS_RAW));
+  const statementOwnerRawIds = new Set(statementOwnerEntries.map(e => e[0]));
 
   for (const [id, agg] of Object.entries(accAggs)) {
     const res = scoreAccount({

@@ -67,7 +67,7 @@ In accordance with Stage 2h instructions, the table below documents all legacy f
 | Legacy Claim / Figure | Prior Stage | Empirical Status in Stage 2h | Root Cause & Correction |
 |---|---|---|---|
 | "12 files were 0-byte stubs or duplicate files" | Stage 2f | **SUPERSEDED & DISPROVEN** | All 25 files have non-zero sizes (11 KB to 6.02 MB) and unique SHA-256 hashes. 8 files failed due to legacy \`.xls\` BIFF8 format; 4 files failed due to randomized header names. |
-| "ACC-706712176758 has ₹1.749B turnover" | Stage 2f | **SUPERSEDED & DISPROVEN** | Actual recomputed turnover is ₹492,202,852.16 (₹246.10M in / ₹246.10M out). The 1.749B claim was an unverified narrative invention. |
+| "ACC-OWNER-FILE7 has ₹1.749B turnover" | Stage 2f | **SUPERSEDED & DISPROVEN** | Actual recomputed turnover is ₹492,202,852.16 (₹246.10M in / ₹246.10M out). The 1.749B claim was an unverified narrative invention. |
 | "Browser analyzes dataset in 396 ms" | Stage 2g | **SUPERSEDED & CLARIFIED** | 396 ms was a synthetic line-parser microbenchmark (\`split('\\n')\`). The true full-pipeline browser execution (parsing + aggregation + 11-signal scoring + yielding) is **${task6.browserBenchmarkMetrics.timingBreakdown.totalWallClockMs} ms (${task6.browserBenchmarkMetrics.timingBreakdown.totalWallClockSeconds} s)**. |
 | "Client-side Web Worker parses dataset" | Stage 2f | **SUPERSEDED & DISPROVEN** | Codebase audit confirms 0 Web Workers exist in \`frontend/src\`. All processing runs chunked on the main thread. |
 | "ACC-0021 score jumped +22 points from Night Activity" | Stage 2f | **SUPERSEDED & RECONCILED** | The actual score jump was **+38 points** (from 27 to 65). Naive UTC-to-IST parsing caused BOTH Night Activity (+22) AND High Velocity (+16) to fire simultaneously (27 + 22 + 16 = 65). |
@@ -152,14 +152,14 @@ In accordance with Stage 2h instructions, the table below documents all legacy f
 ### Ingestion Failure Causes & Proposed Architecture Changes
 1. **Legacy BIFF8 Binary Format (8 files)**: \`3, 11, 17, 18, 19, 20, 22, 23_SOA.xls\` failed because \`merge_hackathon_data.py\` used Python's \`zipfile\` library, which only unpacks OpenXML \`.xlsx\` archives.  
    *Proposed Ingestion Fix*: Integrate SheetJS / \`xlrd\` to parse BIFF8 binary workbooks directly.
-2. **Personal Name Header Obfuscation (3 files)**: \`2, 4, 5_SOA.xlsx\` had schema column names replaced with personal names (\`'Ankit Pandey'\` for Dr/Cr, \`'Sumit Bhardwaj'\` for CIF).  
+2. **Personal Name Header Obfuscation (3 files)**: \`2, 4, 5_SOA.xlsx\` had schema column names replaced with personal names (\`'[Displaced Header 1]'\` for Dr/Cr, \`'[Displaced Header 2]'\` for CIF).  
    *Proposed Ingestion Fix*: Implement value-heuristic column inference: detect columns containing >98% \`{'D', 'C'}\` values and treat them as direction indicators regardless of header label.
 3. **Rigid Header Aliases (1 file)**: \`6_SOA.xlsx\` had clean headers (\`'Account_Number'\`, \`'Date_of_transaction'\`) that were omitted from the hardcoded alias dictionary.  
    *Proposed Ingestion Fix*: Extend alias mapping dictionary.
 
 ### Extra Fields Discovered & AML Signals Enabled
 - **EOD Balance / Available Balance / Lien Amt** (\`3_SOA.xls\`, \`2_SOA.xlsx\`, \`6_SOA.xlsx\`):
-  - *Instant Drainage Verification*: Detects accounts that drain to ~₹0 balance within 2 hours of large structured credits (textbook mule trait).
+  - *Instant Drainage Verification*: Detects accounts that drain to ~₹0 balance rapidly following large structured credits (textbook mule trait).
 - **Transaction Currency (TXN CCY), FX AMT, Exchange Rate** (\`3_SOA.xls\`, \`2_SOA.xlsx\`):
   - *Cross-Border Layering*: Detects rapid currency conversion flight paths (e.g. INR -> USD/AED).
 - **Mode of Payment (MOP - UPI, IMPS, RTGS, NEFT)** (\`3_SOA.xls\`):
@@ -248,7 +248,7 @@ In accordance with Stage 2h instructions, the table below documents all legacy f
 - **Raw Token Format in CSV**: \`${task7.twentyEightDigitAccountsAudit.rawTokenFormatInSourceAndCsv}\`
 - **Where Concatenation Occurred**: **${task7.twentyEightDigitAccountsAudit.whereConcatenationOccurred}**
 - **Root Cause Mechanism**:
-  > In \`8_SOA.xlsx\`, the Narration column contained compound transaction reference strings with a 12-digit account prefix and 16-digit card number separated by \`//\` (e.g. \`521684405903//4284390794731329\`). The merge script passed these strings through unmodified. During frontend normalization, \`normalizeAccountId()\` stripped all non-digit characters via \`.replace(/\\D/g, '')\`, which stripped the \`//\` delimiter and concatenated the 12-digit account and 16-digit card number into a single 28-digit string (\`ACC-5216844059034284390794731329\`).
+  > In \`8_SOA.xlsx\`, the Narration column contained compound transaction reference strings with a 12-digit account prefix and 16-digit card number separated by \`//\` (e.g. \`52168440****//42843907********\`). The merge script passed these strings through unmodified. During frontend normalization, \`normalizeAccountId()\` stripped all non-digit characters via \`.replace(/\\D/g, '')\`, which stripped the \`//\` delimiter and concatenated the 12-digit account and 16-digit card number into a single 28-digit string (\`ACC-52168440****42843907********\`).
 
 ### ACC-0021 Score Jump (+38 Points Delta)
 - **Total Transactions**: 7 transactions (all bank service charge narrations)

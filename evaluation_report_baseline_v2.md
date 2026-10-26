@@ -19,11 +19,11 @@ Empirical comparison of the platform before and after resolving the DD-MM-YYYY d
 | **Accounts Receiving Fake Night-Activity Points** | 551,663 accounts | **0 accounts** | Eradicated spurious 5:30 AM IST UTC-midnight hour artifact. |
 | **Hackathon Background Accounts with Score $\ge 30$** | 106,854 accounts | **855 accounts** | 105,999 false warnings suppressed across background accounts. |
 | **Hackathon Background Accounts with Score $\ge 40$** | 20,766 accounts | **19 accounts** | Eliminated spurious medium-risk promotions. |
-| **Hackathon Background Accounts with Score $\ge 50$** | 442 accounts | **3 accounts** | High-risk pool narrowed to true high-volume hubs. |
-| **Hackathon Background Accounts with Score $\ge 60$ (Critical)** | 14 accounts | **3 accounts** | Refined to 3 massive central clearing hub entities. |
-| **Active Subset ($\ge 5$ tx) Flagged Count** | 14 / 14 accounts | **3 / 6 accounts** | 3 clearing hubs flagged; 3 non-conduit active accounts cleared. |
+| **Hackathon Background Accounts with Score $\ge 50$** | 442 accounts | **3 accounts** | High-risk pool narrowed to the 3 statement-holder accounts. |
+| **Hackathon Background Accounts with Score $\ge 60$ (Critical)** | 14 accounts | **3 accounts** | Refined to the 3 statement-holder accounts. |
+| **Active Subset ($\ge 5$ tx) Flagged Count** | 14 / 14 accounts | **3 / 6 accounts** | 3 statement-holder accounts flagged; 3 non-conduit active accounts cleared. |
 | **Planted-Pattern Recall (1% Prev, Thresh 60)** | 43.6% | **43.6%** | Planted mule recall unaffected (independent of fake hours). |
-| **Precision against Assumed-Clean Background** | 99.9% | **99.9%** | High precision maintained with zero spurious false flags. |
+| **Background Specificity on Assumed-Clean Baseline** | 0.0006% FPR | **0.0006% FPR** | Specificity maintained with ~1.1 / 188,396 false flags on held-out background. |
 | **Peak Memory Footprint** | ~837 MB | **~588.3 MB** | Stable bounded heap consumption under Node.js v22. |
 
 ### Reconciliation of Flagged Account Counts ($\ge 60$):
@@ -99,7 +99,7 @@ Performance on the held-out set at 1.0% prevalence across score thresholds (Mean
 - **Accounts with 2 transactions**: **55,809** (8.89%)
 - **Accounts with 3-4 transactions**: **0** (0.00%)
 - **Active Subset ($\ge 5$ transactions)**: **6 accounts** (0.001%)
-  - Exactly 3 accounts scored $\ge 60$: `ACC-706712176758` (29,149 tx), `ACC-692975286269` (19,895 tx), and `ACC-766841036560` (77,547 tx) — high-turnover accounts flagged by the engine, nature unconfirmed.
+  - Exactly 3 accounts scored $\ge 60$: `ACC-OWNER-FILE7` (29,149 tx), `ACC-OWNER-FILE8` (19,895 tx), and `ACC-OWNER-FILE9` (77,547 tx) — statement-holder accounts flagged by the engine, nature unconfirmed.
   - Exactly 3 non-conduit active accounts (7–14 tx) scored $< 60$.
 
 ---

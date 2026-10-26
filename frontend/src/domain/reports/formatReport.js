@@ -103,7 +103,7 @@ export function buildReport(analysisResult, options = {}) {
       "Risk scores are investigative indicators. They are NOT proof of money laundering or any criminal activity.",
       "Thresholds and signal weights are configurable and not derived from regulatory standards.",
       "AI summaries reflect model interpretation and may contain errors. Verify all claims independently.",
-      "Geographic data relies on imported dataset location fields; accuracy depends on source data quality.",
+      "Geographic data relies on imported dataset location fields; fidelity depends on source data quality.",
       "This report is for internal investigative use only. Do not share raw transaction data externally.",
     ],
   };

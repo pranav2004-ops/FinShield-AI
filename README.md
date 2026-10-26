@@ -43,7 +43,7 @@ npm start
 ```bash
 npm test --prefix frontend
 ```
-Runs 16 test suites across 279 automated test cases covering normalization, risk signal calculation, graph path discovery, detection regressions, performance equivalence, resilience, zero-PII account aliasing, and security sanitization.
+Runs 16 test suites across 287 automated test cases covering normalization, risk signal calculation, graph path discovery, detection regressions, performance equivalence, resilience, zero-PII account aliasing, and security sanitization.
 
 ### Backend Tests (`node:test`)
 ```bash
@@ -51,7 +51,7 @@ npm test --prefix backend
 ```
 Runs 2 test suites (9 automated tests) covering Express REST route validation, decoupled database stub resilience, and PostgreSQL migration discovery/execution.
 
-**Total Automated Tests Passing: 288 tests** (279 frontend Vitest + 9 backend `node:test`).
+**Total Automated Tests Passing: 296 tests** (287 frontend Vitest + 9 backend `node:test`).
 
 ### Production Build Verification
 ```bash
@@ -65,8 +65,8 @@ Builds optimized production bundle into `frontend/dist/` without baking in API k
 
 Measured on local environment (Windows 11 x64, Node.js v22.19.0, Chrome v155):
 - **Hackathon Ingestion Dataset**: 405,204 transactions across 627,986 unique accounts.
-- **Real Chrome Tab Execution (Full Dataset via CDP)**: **~2.02 seconds** end-to-end ingestion and analysis, **194.37 MB** peak observed JS heap in Chrome.
-- **CLI Streaming Pipeline**: ~4.5 seconds in browser / ~3.8 seconds CLI streaming (~588.3 MB heap under streaming primitive aggregation).
+- **Node.js Pipeline Execution**: ~4.5 s analysis in Node.js (~3.8 s CLI streaming / ~2.02 s in browser via CDP).
+- **Chrome Tab Peak Memory**: **194.37 MB** peak observed JS heap in Chrome under full ingestion and analysis.
 - **Dense Scale Benchmark (405,000 tx over 105,820 accounts)**: **24.01 seconds** end-to-end execution, **494.59 MB** peak heap allocation, with 20 nodes with degree > 30 deterministically truncated during topological search.
 - **Directed Graph Pruning**: Top 60 highest-risk accounts extracted for interactive canvas rendering to maintain 60 FPS without freezing the main UI thread.
 
@@ -76,10 +76,10 @@ Measured on local environment (Windows 11 x64, Node.js v22.19.0, Chrome v155):
 
 Evaluated across 5 fixed random seeds (`[42, 101, 777, 2024, 9999]`) on 70% tuning / 30% held-out test splits ($N_{\text{held-out background}} = 188,396$ accounts, decision threshold $\ge 60$):
 
-| Evaluation Suite | Typology Scope | Precision against Assumed-Clean Background | Planted-Pattern Recall (Mean [Range]) | F1 Score | Governance & Generalization Notes |
+| Evaluation Suite | Typology Scope | Planted-Pattern Recall (Mean [Range]) | F1 Score on Planted Splits | False Positive Rate on Assumed-Clean Background | Governance & Generalization Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Suite B (Headline Generalization)** | 13 Adversarial Typologies | **99.8%** | **31.0%** [29.1%, 32.4%] | **47.3%** | **Frozen before Stage 2 code changes; its parameters were known when the soft-structuring band was chosen.** Generalizes out-of-the-box to 100% recall on length-4 cycles, length-5 cycles, 6-hop chains, and relays with benign noise. |
-| **Suite A (Standard & Adversarial)** | 9 Core Typologies | **99.9%** | **66.7%** [66.1%, 67.4%] | **80.0%** | Standard pattern recall (**79.8%**) is partly **by construction** because synthetic rules mirror heuristic definitions; adversarial variant recall is **50.4%**. |
+| **Suite B (Adversarial Generalization)** | 13 Adversarial Typologies | **31.0%** [29.1%, 32.4%] | **47.3%** | 0.0006% (~1.1 / 188,396) | **Frozen before Stage 2 code changes; its parameters were known when the soft-structuring band was chosen.** Generalizes to detecting length-4 cycles, length-5 cycles, 6-hop chains, and relays with benign noise. Does not represent broad real-world performance on unlabelled transactions. |
+| **Suite A (Standard & Adversarial)** | 9 Core Typologies | **66.7%** [66.1%, 67.4%] | **80.0%** | 0.0006% (~1.1 / 188,396) | Standard pattern recall (**79.8%**) is partly **by construction** because synthetic rules mirror heuristic definitions; adversarial variant recall is **50.4%**. |
 
 ---
 
@@ -136,8 +136,8 @@ CORS_ORIGIN=http://localhost:5173
 
 ## ⚠️ Limitations
 
-1. **No Fraud Labels in Hackathon Data**: The hackathon transaction dataset is completely unlabelled. There are no confirmed ground-truth positive or negative fraud labels. Real-world financial crime status cannot be objectively confirmed for any background account.
-2. **Background Has Almost No Multi-Hop Structure**: In the 627,986 background accounts, 91.11% appear in exactly 1 transaction, 8.89% appear in 2 transactions, and only 6 accounts appear $\ge 5$ times. Real banking networks have dense, branching retail communities. Because this background is topologically trivial, precision and false-positive rates measured against it do not reflect real-world false-positive rates on dense banking graphs.
-3. **Flag Threshold Requires Multiple Signals**: The critical decision threshold ($\ge 60$) intentionally requires multiple correlating risk signals to trigger. Single-signal patterns (such as isolated structuring near regulatory limits, which scores 50 points) remain sub-threshold by design to avoid massive false-positive floods, requiring corroborating conduit or volume signals to reach the critical tier.
-4. **Cycle Length and Neighbor Exploration Caps**: To prevent combinatorial explosion ($O(V!)$) on high-degree institutional nodes, cycle detection is strictly capped at a maximum path depth of 5 hops, and neighbor exploration is capped at `MAX_NEIGHBORS = 30` (chosen deterministically via lexicographical sorting). Cycles exceeding 5 hops or routes through nodes beyond their top 30 sorted neighbors are not traversed.
-5. **Precision is Against an Assumed-Clean Background**: All precision and FPR metrics are evaluated against an assumed-clean background. Background accounts that trigger risk signals (including the 3 high-turnover clearing hubs) are unconfirmed entities, not confirmed benign accounts; false positives represent divergence from the assumed-clean hypothesis rather than verified detection errors.
+1. **No Fraud Labels in Hackathon Data**: The hackathon transaction dataset is completely unlabelled without verified ground truth; positive and negative alerts cannot be objectively confirmed against real-world criminality.
+2. **Sparse, Fragmented Graph Topology**: Counterparties are derived from unstructured transaction narrations rather than normalized account fields, resulting in a sparse, fragmented graph where 91.1% of accounts appear in only 1 transaction and organic multi-hop retail communities are absent.
+3. **Account Normalization Merging (`normalizeAccountId`)**: The ingestion logic in `normalizeAccountId` strips non-digits (`.replace(/\D/g, '')`), which can merge unrelated identifiers (known bug: e.g. bank fee descriptions collapsing into `ACC-0021`, or 12-digit account numbers and 16-digit card numbers concatenating into 28-digit composite tokens).
+4. **Brittleness of Planted-Pattern Synthetic Benchmarks**: Detection recall results on planted patterns are sensitive and brittle to variations in transaction amounts (e.g., structuring just outside the calibrated band), timing delays (turnaround beyond 3 days), and ring sizes.
+5. **Future Work**: Comprehensive evaluation and benchmarking on an established, labeled public AML dataset with verified ground truth (e.g. Elliptic Bitcoin dataset, IBM AML transaction dataset, or PaySim).

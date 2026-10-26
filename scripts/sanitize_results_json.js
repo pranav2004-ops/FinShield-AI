@@ -14,12 +14,8 @@ const __dirname = path.dirname(__filename);
 const RESULTS_DIR = path.resolve(__dirname, "../results");
 
 const REPLACEMENTS = [
-  { search: /ACC-706712176758/g, replace: "ACC-OWNER-FILE7" },
-  { search: /706712176758/g, replace: "***6758" },
-  { search: /ACC-692975286269/g, replace: "ACC-OWNER-FILE8" },
-  { search: /692975286269/g, replace: "***269" },
-  { search: /ACC-766841036560/g, replace: "ACC-OWNER-FILE9" },
-  { search: /766841036560/g, replace: "***560" },
+  { search: /\bACC-(\d{8,})(\d{4})\b/g, replace: "ACC-***$2" },
+  { search: /\b(\d{8,})(\d{4})\b/g, replace: "***$2" },
 ];
 
 function sanitizeDirectory(dir) {

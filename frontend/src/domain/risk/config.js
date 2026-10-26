@@ -81,7 +81,7 @@ export const DEFAULT_CONFIG = {
   cycles: {
     maxCycleLength: 5,
     minCycleLength: 3,              // Excludes bilateral 2-cycles (A <-> B refunds/corrections) from layering
-    maxSccSize: 50,                 // Suppresses false alarms from large commercial clearing hubs (>50 nodes)
+    maxSccSize: 50,                 // Suppresses false alarms from large commercial networks (>50 nodes)
     requireConsistentAmounts: true, // Prefer time-ordered cycles with consistent pass-through amounts
     weight: 14,
   },

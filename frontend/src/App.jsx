@@ -219,7 +219,7 @@ const LAST_NAMES = [
   "Agarwal","Banerjee","Bhat","Chandra","Chopra","Das","Desai","Dubey","Dutta","Gandhi",
   "Gupta","Iyer","Jain","Joshi","Kapoor","Kaur","Khan","Kumar","Malhotra","Mehta",
   "Mishra","Nair","Patel","Pillai","Rao","Reddy","Saxena","Shah","Sharma","Singh",
-  "Sinha","Soni","Srivastava","Thakur","Tiwari","Trivedi","Varma","Verma","Yadav","Pandey"
+  "Sinha","Soni","Srivastava","Thakur","Tiwari","Trivedi","Varma","Verma","Yadav","Prasad"
 ];
 
 function generateName(accountId) {
@@ -379,9 +379,9 @@ async function analyzeTransactions(rows, onProgress) {
       const diff = Math.abs(acc.firstOutMs - acc.firstInMs);
       turnaroundMs = diff;
       const hours = diff / (1000 * 60 * 60);
-      if (hours <= 2) turnaroundSpeedLabel = "⚡ Ultra-Fast Pass-Through (< 2h)";
-      else if (hours <= 12) turnaroundSpeedLabel = "⚡ Rapid Relay (< 12h)";
-      else if (hours <= 24) turnaroundSpeedLabel = "⚠️ Same-Day Dispersion (< 24h)";
+      if (hours <= 2) turnaroundSpeedLabel = "⚡ Ultra-Fast Pass-Through (rapid turnaround)";
+      else if (hours <= 12) turnaroundSpeedLabel = "⚡ Rapid Relay (sub-day)";
+      else if (hours <= 24) turnaroundSpeedLabel = "⚠️ Same-Day Dispersion";
       else if (hours <= 72) turnaroundSpeedLabel = "⏱️ Fast Drainage (< 3 days)";
       else turnaroundSpeedLabel = "Standard Hold Period";
     }
@@ -1156,7 +1156,7 @@ function RazorpayInterceptCard({ analysisResult, setTab }) {
   const handleSimulatePayment = () => {
     if (!targetAccount) return;
     setSimState("checking");
-    setLog(`Screening Razorpay Payout / UPI Route for ₹${amount.toLocaleString()} to ${targetAccount}...`);
+    setLog(`[SIMULATED GATEWAY] Screening simulated Razorpay payout for ₹${amount.toLocaleString()} to ${targetAccount}...`);
 
     setTimeout(async () => {
       const isFrozen = frozenAccounts.has(targetAccount);
@@ -1166,12 +1166,12 @@ function RazorpayInterceptCard({ analysisResult, setTab }) {
 
       if (isFrozen) {
         setSimState("intercepted");
-        setLog(`[BLOCKED BY SHIELD] Account ${targetAccount} is on the Active Entity Freeze List. Settlement transaction aborted before release.`);
+        setLog(`[SIMULATION: BLOCKED BY SHIELD] Account ${targetAccount} is on the Active Entity Freeze List. Simulated settlement aborted.`);
       } else if (isMule || isHighRisk) {
         toggleFreeze(targetAccount);
         setSimState("intercepted");
         const reason = isMule ? "Suspected Mule Ring Node (Rapid In-and-Out Relay)" : `Critical AML Anomaly (${acc?.riskScore || 85}% risk score)`;
-        setLog(`🚨 [PRE-SETTLEMENT INTERCEPTED & ENTITY FROZEN] FinShield Gateway defense triggered: ${reason}. Outbound settlement halted. Account ${targetAccount} is now FROZEN in global state. Funds diverted to compliance escrow.`);
+        setLog(`🚨 [SIMULATED GATEWAY INTERCEPTION] FinShield defense triggered: ${reason}. Simulated outbound settlement halted. Account ${targetAccount} is now FROZEN in global state. Funds diverted to compliance escrow.`);
       } else {
         const rzpKey = (typeof window !== "undefined" && window.localStorage ? window.localStorage.getItem("VITE_RAZORPAY_KEY") : "") || "rzp_test_FinShieldDemoKey";
         if (typeof window !== "undefined") {
@@ -1190,11 +1190,11 @@ function RazorpayInterceptCard({ analysisResult, setTab }) {
                 key: rzpKey,
                 amount: amount * 100,
                 currency: "INR",
-                name: "FinShield Secure Gateway",
-                description: `Settlement Payout to ${targetAccount}`,
+                name: "FinShield Secure Gateway (Simulation)",
+                description: `Simulated Settlement Payout to ${targetAccount}`,
                 handler: function(resp) {
                   setSimState("approved");
-                  setLog(`✅ [PAYMENT SETTLED VIA RAZORPAY] Razorpay Payment ID: ${resp.razorpay_payment_id || "pay_demo_success"}. AML score cleared.`);
+                  setLog(`✅ [SIMULATION: PAYMENT SETTLED] Razorpay Payment ID: ${resp.razorpay_payment_id || "pay_demo_success"}. AML score cleared.`);
                 },
                 prefill: {
                   name: "AML Compliance Officer",
@@ -1204,7 +1204,7 @@ function RazorpayInterceptCard({ analysisResult, setTab }) {
                 modal: {
                   ondismiss: function() {
                     setSimState("approved");
-                    setLog(`[SETTLEMENT CLEARED] Pre-transfer AML score within safe limits. Payout of ₹${amount.toLocaleString()} released.`);
+                    setLog(`[SIMULATION: SETTLEMENT CLEARED] Pre-transfer AML score within safe limits. Simulated payout of ₹${amount.toLocaleString()} released.`);
                   }
                 }
               });
@@ -1216,7 +1216,7 @@ function RazorpayInterceptCard({ analysisResult, setTab }) {
           }
         }
         setSimState("approved");
-        setLog(`✅ [SETTLEMENT CLEARED] Pre-transfer AML score within safe limits. Payout of ₹${amount.toLocaleString()} released.`);
+        setLog(`✅ [SIMULATION: SETTLEMENT CLEARED] Pre-transfer AML score within safe limits. Simulated payout of ₹${amount.toLocaleString()} released.`);
       }
     }, 850);
   };
@@ -1232,10 +1232,10 @@ function RazorpayInterceptCard({ analysisResult, setTab }) {
           </div>
           <div>
             <div style={{display:"flex",alignItems:"center",gap:8}}>
-              <span style={{fontSize:15,fontWeight:800,color:"#38bdf8",letterSpacing:0.5}}>Razorpay Cyber Interception Simulator</span>
-              <span style={{fontSize:10,fontWeight:700,background:"#0070f3",color:"#fff",padding:"2px 7px",borderRadius:4}}>GATEWAY DEFENSE</span>
+              <span style={{fontSize:15,fontWeight:800,color:"#38bdf8",letterSpacing:0.5}}>Razorpay Gateway Defense Simulation</span>
+              <span style={{fontSize:10,fontWeight:700,background:"#d97706",color:"#fff",padding:"2px 7px",borderRadius:4}}>SIMULATION</span>
             </div>
-            <div style={{fontSize:12,color:"var(--text2)",marginTop:2}}>Pre-settlement routing defenses & automated fund diversion</div>
+            <div style={{fontSize:12,color:"var(--text2)",marginTop:2}}>Simulated pre-settlement routing defenses & test-mode payout screening</div>
           </div>
         </div>
         <div style={{display:"flex",gap:6}}>
@@ -1330,11 +1330,11 @@ function RazorpayInterceptCard({ analysisResult, setTab }) {
           {simState === "checking" ? (
             <>
               <div style={{width:14,height:14,border:"2px solid #fff",borderTopColor:"transparent",borderRadius:"50%",animation:"spin 0.6s linear infinite"}}/>
-              Screening Payment via Razorpay Gateway...
+              Screening Simulated Payment via Razorpay Gateway...
             </>
           ) : (
             <>
-              ⚡ Simulate Razorpay Gateway Payment
+              ⚡ Run Simulated Gateway Screening
             </>
           )}
         </button>
@@ -1778,7 +1778,7 @@ function FullWidthRecommendedActions({ account }) {
     actions.push({ id:"kyc_m",   priority:"high",     icon:"🪪", title:"Enhanced KYC Re-verification",         desc:"Re-verify identity documents, source of funds, and full beneficial ownership chain.",                                     tag:"Compliance",      tagColor:"#f97316" });
     actions.push({ id:"block",   priority:"critical", icon:"⛔", title:"Block Linked Counterparty Accounts",   desc:"Identify and restrict accounts that sent or received funds from this mule. Prevent layering.",                             tag:"Network Block",   tagColor:"#ef4444" });
   } else if (riskLevel === "critical") {
-    actions.push({ id:"escalate",    priority:"critical", icon:"⚡", title:"Escalate to Compliance Officer",   desc:`Risk score ${riskScore}% exceeds threshold. Requires senior review within 24hrs.`,                                        tag:"Urgent",          tagColor:"#ef4444" });
+    actions.push({ id:"escalate",    priority:"critical", icon:"⚡", title:"Escalate to Compliance Officer",   desc:`Risk score ${riskScore}% exceeds threshold. Requires expedited compliance review.`,                                        tag:"Urgent",          tagColor:"#ef4444" });
     actions.push({ id:"freeze_crit", priority:"critical", icon:"🔒", title:"Place Transaction Hold",           desc:"Block all outgoing transactions above ₹10,000 pending compliance review.",                                               tag:"Mandatory",       tagColor:"#ef4444" });
     actions.push({ id:"kyc",         priority:"high",     icon:"🪪", title:"Trigger Enhanced KYC Review",      desc:"Re-verify identity documents, source of funds, and beneficial ownership.",                                               tag:"Compliance",      tagColor:"#f97316" });
     actions.push({ id:"sar_c",       priority:"high",     icon:"📋", title:"Prepare SAR Documentation",        desc:"Begin SAR draft. Gather all transaction evidence before the 7-day FIU-IND submission window.",                            tag:"Regulatory",      tagColor:"#f97316" });
@@ -1939,7 +1939,7 @@ function RecommendedActions({ account }) {
     actions.push({
       id:"escalate", priority:"critical", icon:"⚡",
       title:"Escalate to Compliance Officer",
-      desc:`Risk score ${riskScore}% exceeds critical threshold. Requires senior review within 24hrs.`,
+      desc:`Risk score ${riskScore}% exceeds critical threshold. Requires expedited compliance review.`,
       tag:"Urgent", tagColor:"#ef4444",
     });
     actions.push({
@@ -2327,7 +2327,7 @@ function RiskAnalysisTab({ analysisResult, setTab }) {
                       setTab("dashboard");
                     }}
                   >
-                    ⚡ Intercept via Razorpay
+                    ⚡ Intercept via Razorpay (Simulation)
                   </button>
                 </div>
 
@@ -3291,11 +3291,11 @@ function SettingsTab({ theme, setTheme }) {
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:12}}>
             <div>
               <div style={{fontSize:15,fontWeight:700,color:"var(--text)",display:"flex",alignItems:"center",gap:8}}>
-                ⚡ Razorpay Gateway API Key
-                <Badge type="blue">PRE-SETTLEMENT INTERCEPTION</Badge>
+                ⚡ Razorpay Gateway API Key (Simulation)
+                <Badge type="warn">SIMULATION MODE</Badge>
               </div>
               <div style={{fontSize:12,color:"var(--text2)",marginTop:3}}>
-                Configure Razorpay Key ID (Test Mode). FinShield screens outbound payouts before settlement, immediately intercepting and freezing identified mule conduits.
+                Configure Razorpay Key ID (Test Mode). FinShield screens simulated outbound payouts before settlement, immediately intercepting and freezing identified mule conduits in test runs.
               </div>
             </div>
           </div>

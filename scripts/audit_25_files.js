@@ -58,18 +58,8 @@ const rl = readline.createInterface({
 let header = null;
 const txnIdCounts = new Map();
 let totalRows = 0;
-const targetAccounts = new Set(["ACC-706712176758", "ACC-692975286269", "ACC-766841036560"]);
-const accountTxnCounts = new Map();
-const accountTxnDuplicates = new Map();
-const accountVolume = new Map();
-const accountDupeVolume = new Map();
-
-for (const a of targetAccounts) {
-  accountTxnCounts.set(a, 0);
-  accountTxnDuplicates.set(a, 0);
-  accountVolume.set(a, 0);
-  accountDupeVolume.set(a, 0);
-}
+const rawAccCounts = new Map();
+const rawAccVolumes = new Map();
 
 rl.on("line", (line) => {
   if (!line.trim()) return;
@@ -89,11 +79,10 @@ rl.on("line", (line) => {
     txnIdCounts.set(txnId, prev + 1);
   }
 
-  // Check target accounts
   for (const acc of [fromAcc, toAcc]) {
-    if (targetAccounts.has(acc)) {
-      accountTxnCounts.set(acc, accountTxnCounts.get(acc) + 1);
-      accountVolume.set(acc, accountVolume.get(acc) + amt);
+    if (acc) {
+      rawAccCounts.set(acc, (rawAccCounts.get(acc) || 0) + 1);
+      rawAccVolumes.set(acc, (rawAccVolumes.get(acc) || 0) + amt);
     }
   }
 });
@@ -115,7 +104,18 @@ rl.on("close", () => {
   console.log(`Duplicate Transaction_ID values: ${dupedTxnIdCount}`);
   console.log(`Total duplicate row occurrences: ${totalDupeInstances}`);
 
-  // Now scan once more to see how duplicate Transaction_IDs affect target accounts
+  // Dynamically identify statement-holder accounts (>10,000 transactions)
+  const targetAccounts = new Set(
+    [...rawAccCounts.entries()].filter(([acc, count]) => count > 10000).map(e => e[0])
+  );
+  const accountTxnDuplicates = new Map();
+  const accountDupeVolume = new Map();
+  for (const a of targetAccounts) {
+    accountTxnDuplicates.set(a, 0);
+    accountDupeVolume.set(a, 0);
+  }
+
+  // Now scan once more to see how duplicate Transaction_IDs affect statement-holder accounts
   const rl2 = readline.createInterface({
     input: fs.createReadStream(path.join(dir, "merged_hackathon_dataset.csv")),
     crlfDelay: Infinity,
@@ -142,11 +142,13 @@ rl.on("close", () => {
   });
 
   rl2.on("close", () => {
-    console.log("\n--- Target Flagged Hub Accounts Impact ---");
+    console.log("\n--- Statement-Holder Accounts Impact ---");
+    let idx = 1;
     for (const acc of targetAccounts) {
-      console.log(`Account ${acc}:`);
-      console.log(`  Total transactions: ${accountTxnCounts.get(acc)}`);
-      console.log(`  Total volume: ₹${accountVolume.get(acc).toLocaleString("en-IN")}`);
+      const masked = `ACC-OWNER-STATEMENT-${idx++} (***${acc.slice(-4)})`;
+      console.log(`Account ${masked}:`);
+      console.log(`  Total transactions: ${rawAccCounts.get(acc)}`);
+      console.log(`  Total volume: ₹${rawAccVolumes.get(acc).toLocaleString("en-IN")}`);
       console.log(`  Transactions with duplicate Transaction_ID: ${accountTxnDuplicates.get(acc)}`);
       console.log(`  Volume in duplicate Transaction_IDs: ₹${accountDupeVolume.get(acc).toLocaleString("en-IN")}`);
     }

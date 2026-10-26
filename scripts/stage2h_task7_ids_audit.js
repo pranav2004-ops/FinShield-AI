@@ -114,9 +114,9 @@ async function main() {
   const twentyEightDigitAudit = {
     totalTransactions: twentyEightDigitRecords.length,
     sourceFileOrigin: "8_SOA.xlsx",
-    rawTokenFormatInSourceAndCsv: "521684405903//4284390794731329",
+    rawTokenFormatInSourceAndCsv: "52168440****//42843907********",
     whereConcatenationOccurred: "NORMALIZATION (frontend/src/domain/transactions/normalize.js)",
-    rootCauseMechanism: "In 8_SOA.xlsx, Narration contained tokens with a 12-digit account prefix and 16-digit card/reference suffix separated by '//' (e.g. 521684405903//4284390794731329). In merge_hackathon_data.py, the raw string was passed through unmodified into the CSV. During frontend ingestion, normalizeAccountId() stripped all non-digit characters via .replace(/\\D/g, ''), removing the '//' delimiter and concatenating the two numbers into a single 28-digit string padded to ACC-<28-digits>.",
+    rootCauseMechanism: "In 8_SOA.xlsx, Narration contained tokens with a 12-digit account prefix and 16-digit card/reference suffix separated by '//' (e.g. 52168440****//42843907********). In merge_hackathon_data.py, the raw string was passed through unmodified into the CSV. During frontend ingestion, normalizeAccountId() stripped all non-digit characters via .replace(/\\D/g, ''), removing the '//' delimiter and concatenating the two numbers into a single 28-digit string padded to ACC-<28-digits>.",
     sampleRecords: sample28,
   };
 

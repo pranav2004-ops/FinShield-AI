@@ -17,23 +17,22 @@ const __dirname = path.dirname(__filename);
 const CSV_PATH = path.resolve(__dirname, "../Proposed_Data_Randomized_Final/merged_hackathon_dataset.csv");
 const RESULTS_DIR = path.resolve(__dirname, "../results");
 
-const HUBS = [
-  "ACC-706712176758",
-  "ACC-692975286269",
-  "ACC-766841036560",
-];
-
 async function main() {
-  const stats = {};
-  for (const h of HUBS) {
-    stats[h] = {
-      inflowAmount: 0,
-      outflowAmount: 0,
-      inflowTxCount: 0,
-      outflowTxCount: 0,
-      sourcesSet: new Set(),
-      destinationsSet: new Set(),
-    };
+  const accStats = new Map();
+  function getAcc(id) {
+    let s = accStats.get(id);
+    if (!s) {
+      s = {
+        inflowAmount: 0,
+        outflowAmount: 0,
+        inflowTxCount: 0,
+        outflowTxCount: 0,
+        sourcesSet: new Set(),
+        destinationsSet: new Set(),
+      };
+      accStats.set(id, s);
+    }
+    return s;
   }
 
   let totalDatasetVolume = 0;
@@ -59,24 +58,27 @@ async function main() {
     const from = normalizeAccountId(fromRaw);
     const to = normalizeAccountId(toRaw);
 
-    if (stats[from]) {
-      stats[from].outflowAmount += amt;
-      stats[from].outflowTxCount++;
-      stats[from].destinationsSet.add(to);
-    }
-    if (stats[to]) {
-      stats[to].inflowAmount += amt;
-      stats[to].inflowTxCount++;
-      stats[to].sourcesSet.add(from);
-    }
+    const sFrom = getAcc(from);
+    sFrom.outflowAmount += amt;
+    sFrom.outflowTxCount++;
+    sFrom.destinationsSet.add(to);
+
+    const sTo = getAcc(to);
+    sTo.inflowAmount += amt;
+    sTo.inflowTxCount++;
+    sTo.sourcesSet.add(from);
   }
 
-  const hubResults = HUBS.map(id => {
-    const s = stats[id];
+  // Identify statement-holder accounts (>10,000 transactions)
+  const statementHolders = [...accStats.entries()]
+    .filter(([id, s]) => (s.inflowTxCount + s.outflowTxCount) > 10000)
+    .sort((a, b) => (b[1].inflowTxCount + b[1].outflowTxCount) - (a[1].inflowTxCount + a[1].outflowTxCount));
+
+  const hubResults = statementHolders.map(([id, s], idx) => {
     const totalVolume = s.inflowAmount + s.outflowAmount;
     const netFlow = s.inflowAmount - s.outflowAmount;
     return {
-      accountId: id,
+      accountId: `ACC-OWNER-FILE${idx + 7} (***${id.slice(-4)})`,
       inflowAmount: Number(s.inflowAmount.toFixed(2)),
       outflowAmount: Number(s.outflowAmount.toFixed(2)),
       totalTurnoverVolume: Number(totalVolume.toFixed(2)),
@@ -96,9 +98,9 @@ async function main() {
     totalDatasetRows: totalRows,
     totalDatasetVolume: Number(totalDatasetVolume.toFixed(2)),
     reconciliationFindings: {
-      explanation_1_749B_claim: "SUPERSEDED AND FALSE. The '1.749B' figure in Stage 2f was an unverified narrative invention written into markdown. The actual recomputed inflow for ACC-706712176758 is ₹246,101,426.08 and outflow is ₹246,101,426.08 (total turnover ₹492,202,852.16), exactly matching the ~246M in/out reported in Phase 1.",
+      explanation_1_749B_claim: "SUPERSEDED AND FALSE. The '1.749B' figure in Stage 2f was an unverified narrative invention written into markdown. The actual recomputed inflow for ACC-OWNER-FILE7 is ₹246,101,426.08 and outflow is ₹246,101,426.08 (total turnover ₹492,202,852.16), exactly matching the ~246M in/out reported in Phase 1.",
     },
-    hubs: hubResults,
+    statementHolders: hubResults,
   };
 
   if (!fs.existsSync(RESULTS_DIR)) {

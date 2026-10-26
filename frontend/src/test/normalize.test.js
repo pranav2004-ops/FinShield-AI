@@ -325,8 +325,8 @@ describe("normalizeRows", () => {
 
   it("normalizes Bank Statement (SOA) Debit rows (account -> counterparty)", () => {
     const raw = [{
-      "ACCOUNT NO": "71970653347031",
-      "CUSTOMER NAME": "Michael Mammen",
+      "ACCOUNT NO": "99990000111122",
+      "CUSTOMER NAME": "Sample Customer A",
       "NARRATION": "TXN-TCSD6ECWGA",
       "DEBIT AMOUNT": "439431.13",
       "CREDIT AMOUNT": "",
@@ -335,17 +335,17 @@ describe("normalizeRows", () => {
     const { accepted, rejected } = normalizeRows(raw);
     expect(rejected).toHaveLength(0);
     expect(accepted).toHaveLength(1);
-    expect(accepted[0].fromAccount).toBe("ACC-71970653347031");
+    expect(accepted[0].fromAccount).toBe("ACC-99990000111122");
     expect(accepted[0].toAccount).toBe("TXN-TCSD6ECWGA");
     expect(accepted[0].amount).toBe(439431.13);
-    expect(accepted[0].accountName).toBe("Michael Mammen");
+    expect(accepted[0].accountName).toBe("Sample Customer A");
     expect(accepted[0].timestampValid).toBe(true);
   });
 
   it("normalizes Bank Statement (SOA) Credit rows (counterparty -> account)", () => {
     const raw = [{
-      "Ac_No": "478803729416",
-      "AC_Name": "Udarsh Khalsa",
+      "Ac_No": "88880000222233",
+      "AC_Name": "Sample Customer B",
       "Dr_Amt": "0",
       "Cr_Amt": "83793.74",
       "Narration": "TXN-15SZAJNQVG",
@@ -355,9 +355,9 @@ describe("normalizeRows", () => {
     expect(rejected).toHaveLength(0);
     expect(accepted).toHaveLength(1);
     expect(accepted[0].fromAccount).toBe("TXN-15SZAJNQVG");
-    expect(accepted[0].toAccount).toBe("ACC-478803729416");
+    expect(accepted[0].toAccount).toBe("ACC-88880000222233");
     expect(accepted[0].amount).toBe(83793.74);
-    expect(accepted[0].accountName).toBe("Udarsh Khalsa");
+    expect(accepted[0].accountName).toBe("Sample Customer B");
   });
 
   it("isolates counterparties per row when SOA rows lack narration, preventing artificial super-hubs", () => {

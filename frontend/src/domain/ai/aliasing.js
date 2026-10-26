@@ -4,7 +4,7 @@
  * Account ID Aliasing Module for AI Interactions.
  *
  * SECURITY & PRIVACY GUARANTEE:
- * - Real bank account IDs (e.g. ACC-706712176758) are NEVER transmitted to external LLMs.
+ * - Real bank account IDs (e.g. ACC-987654321012) are NEVER transmitted to external LLMs.
  * - An in-memory bidirectional alias map is created and retained in browser session memory ONLY.
  * - Account IDs in prompts and user chat inputs are aliased to anonymous tokens (e.g. ANON-ACC-001).
  * - Received LLM completions containing alias tokens are automatically translated back to real IDs
