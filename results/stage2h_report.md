@@ -1,6 +1,6 @@
 # FinShield-AI: Stage 2h Final Verification Report
-**Generated**: 2026-10-26T08:43:09.533Z  
-**Verification Tag**: `v2h-verify` | **Git Commit**: `7cf92c7f6f8c1bdd1d5e8abe8bfd4ee266ed14a3`  
+**Generated**: 2026-10-26T08:44:16.055Z  
+**Verification Tag**: `v2h-verify` | **Git Commit**: `827ebae6e5ef19420a880adf257d8d4090d471d5`  
 **Ground Rule Compliance**: 100% of figures dynamically loaded from committed JSON files in `results/`. No hand-typed or reconstructed values.
 
 ---
