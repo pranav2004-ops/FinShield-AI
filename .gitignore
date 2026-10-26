@@ -38,6 +38,9 @@ esri_dark_test.png
 __pycache__/
 */__pycache__/
 FinShield-AI/
+FinShield-AI.zip
+*.zip
+*.code-workspace
 *-backup.md
 .agents/
 
@@ -46,4 +49,3 @@ FinShield-AI/
 Thumbs.db
 .vscode/
 .idea/
-
