@@ -1,0 +1,43 @@
+# FinShield-AI Root .gitignore
+
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Build artifacts
+dist/
+*/dist/
+dist-ssr/
+.vite/
+*/.vite/
+
+# Environment files & secrets (CRITICAL: never commit)
+.env
+.env.local
+.env.*.local
+*.env
+*.env.local
+
+# Large dataset files & Excel locks
+*.xlsx
+*.xls
+~$*.xlsx
+~$*.xls
+*.csv
+Proposed_Data_Randomized_Final/
+data/
+
+# Temporary / Scratch files
+new_file.txt
+carto_test.png
+esri_dark_test.png
+*.log
+__pycache__/
+*/__pycache__/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+

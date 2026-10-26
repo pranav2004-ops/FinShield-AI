@@ -1,0 +1,56 @@
+{
+  "timestamp": "2026-10-26T06:54:19.639Z",
+  "gitCommit": "HEAD",
+  "algorithm": "Tarjan's Strongly Connected Components (Iterative DFS with explicit stack)",
+  "hackathonDataset": {
+    "totalEdges": 405204,
+    "totalNodes": 627986,
+    "totalSCCs": 627880,
+    "cycleParticipatingNodesCount": 109,
+    "sccRuntimeMs": 1875.89,
+    "hubParticipation": [
+      {
+        "hubId": "ACC-706712176758",
+        "participatesInCycleSCC": true,
+        "dfsCyclesFoundCount": 0,
+        "samplePath": null,
+        "dfsTruncated": true
+      },
+      {
+        "hubId": "ACC-692975286269",
+        "participatesInCycleSCC": true,
+        "dfsCyclesFoundCount": 1,
+        "samplePath": [
+          "ACC-692975286269",
+          "ACC-1424904596874284390794731329",
+          "ACC-692975286269"
+        ],
+        "dfsTruncated": true
+      },
+      {
+        "hubId": "ACC-766841036560",
+        "participatesInCycleSCC": true,
+        "dfsCyclesFoundCount": 1,
+        "samplePath": [
+          "ACC-766841036560",
+          "ACC-1303135934092208143209",
+          "ACC-766841036560"
+        ],
+        "dfsTruncated": true
+      }
+    ]
+  },
+  "denseScaleBenchmark": {
+    "totalEdges": 405000,
+    "totalNodes": 111316,
+    "totalSCCs": 57316,
+    "cycleParticipatingNodesCount": 55010,
+    "sccRuntimeMs": 870.36
+  },
+  "deepCycleTest": {
+    "cycleLength": 8,
+    "sccDetectedAllCycleNodes": true,
+    "sccCorrectlyExcludedExitNode": true,
+    "dfsCap5Detected": false
+  }
+}

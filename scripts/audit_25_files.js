@@ -1,0 +1,154 @@
+import fs from "fs";
+import path from "path";
+import crypto from "crypto";
+
+const dir = "Proposed_Data_Randomized_Final";
+const files = fs.readdirSync(dir).filter(f => (f.endsWith(".xls") || f.endsWith(".xlsx")) && !f.startsWith("~$"));
+files.sort();
+
+console.log("Total files found:", files.length);
+
+const fileStats = [];
+const hashMap = new Map();
+
+for (const f of files) {
+  const p = path.join(dir, f);
+  const stat = fs.statSync(p);
+  const content = fs.readFileSync(p);
+  const hash = crypto.createHash("sha256").update(content).digest("hex");
+  
+  if (!hashMap.has(hash)) {
+    hashMap.set(hash, []);
+  }
+  hashMap.get(hash).push(f);
+
+  fileStats.push({
+    name: f,
+    size: stat.size,
+    hash: hash
+  });
+}
+
+console.log("\n--- 25 Files Audit ---");
+fileStats.forEach((f, idx) => {
+  console.log(`${idx + 1}. ${f.name.padEnd(15)} | Size: ${String(f.size).padStart(8)} bytes | SHA256: ${f.hash}`);
+});
+
+console.log("\n--- Duplicate / Empty Files ---");
+let duplicates = 0;
+for (const [h, list] of hashMap.entries()) {
+  if (list.length > 1) {
+    console.log(`Duplicate hash ${h}: [${list.join(", ")}]`);
+    duplicates += (list.length - 1);
+  }
+}
+if (duplicates === 0) console.log("No exact byte duplicate files found.");
+const emptyFiles = fileStats.filter(f => f.size === 0);
+console.log("Empty files (0 bytes):", emptyFiles.length ? emptyFiles.map(f => f.name) : "None (0 empty files)");
+
+// Now check duplicate Transaction_ID values in merged_hackathon_dataset.csv
+console.log("\n--- Transaction ID Duplicates in merged_hackathon_dataset.csv ---");
+import readline from "readline";
+
+const rl = readline.createInterface({
+  input: fs.createReadStream(path.join(dir, "merged_hackathon_dataset.csv")),
+  crlfDelay: Infinity,
+});
+
+let header = null;
+const txnIdCounts = new Map();
+let totalRows = 0;
+const targetAccounts = new Set(["ACC-706712176758", "ACC-692975286269", "ACC-766841036560"]);
+const accountTxnCounts = new Map();
+const accountTxnDuplicates = new Map();
+const accountVolume = new Map();
+const accountDupeVolume = new Map();
+
+for (const a of targetAccounts) {
+  accountTxnCounts.set(a, 0);
+  accountTxnDuplicates.set(a, 0);
+  accountVolume.set(a, 0);
+  accountDupeVolume.set(a, 0);
+}
+
+rl.on("line", (line) => {
+  if (!line.trim()) return;
+  if (!header) {
+    header = line.split(",").map(h => h.trim());
+    return;
+  }
+  totalRows++;
+  const parts = line.split(",");
+  const fromAcc = parts[0]?.trim();
+  const toAcc = parts[1]?.trim();
+  const amt = Number(parts[2]) || 0;
+  const txnId = parts[6]?.trim();
+
+  if (txnId) {
+    const prev = txnIdCounts.get(txnId) || 0;
+    txnIdCounts.set(txnId, prev + 1);
+  }
+
+  // Check target accounts
+  for (const acc of [fromAcc, toAcc]) {
+    if (targetAccounts.has(acc)) {
+      accountTxnCounts.set(acc, accountTxnCounts.get(acc) + 1);
+      accountVolume.set(acc, accountVolume.get(acc) + amt);
+    }
+  }
+});
+
+rl.on("close", () => {
+  console.log(`Total rows scanned: ${totalRows}`);
+  let uniqueTxnIds = txnIdCounts.size;
+  let dupedTxnIdCount = 0;
+  let totalDupeInstances = 0;
+
+  for (const [id, count] of txnIdCounts.entries()) {
+    if (count > 1) {
+      dupedTxnIdCount++;
+      totalDupeInstances += (count - 1);
+    }
+  }
+
+  console.log(`Unique Transaction_IDs: ${uniqueTxnIds}`);
+  console.log(`Duplicate Transaction_ID values: ${dupedTxnIdCount}`);
+  console.log(`Total duplicate row occurrences: ${totalDupeInstances}`);
+
+  // Now scan once more to see how duplicate Transaction_IDs affect target accounts
+  const rl2 = readline.createInterface({
+    input: fs.createReadStream(path.join(dir, "merged_hackathon_dataset.csv")),
+    crlfDelay: Infinity,
+  });
+
+  let h2 = null;
+  rl2.on("line", (line) => {
+    if (!line.trim()) return;
+    if (!h2) { h2 = true; return; }
+    const parts = line.split(",");
+    const fromAcc = parts[0]?.trim();
+    const toAcc = parts[1]?.trim();
+    const amt = Number(parts[2]) || 0;
+    const txnId = parts[6]?.trim();
+
+    if (txnId && txnIdCounts.get(txnId) > 1) {
+      for (const acc of [fromAcc, toAcc]) {
+        if (targetAccounts.has(acc)) {
+          accountTxnDuplicates.set(acc, accountTxnDuplicates.get(acc) + 1);
+          accountDupeVolume.set(acc, accountDupeVolume.get(acc) + amt);
+        }
+      }
+    }
+  });
+
+  rl2.on("close", () => {
+    console.log("\n--- Target Flagged Hub Accounts Impact ---");
+    for (const acc of targetAccounts) {
+      console.log(`Account ${acc}:`);
+      console.log(`  Total transactions: ${accountTxnCounts.get(acc)}`);
+      console.log(`  Total volume: ₹${accountVolume.get(acc).toLocaleString("en-IN")}`);
+      console.log(`  Transactions with duplicate Transaction_ID: ${accountTxnDuplicates.get(acc)}`);
+      console.log(`  Volume in duplicate Transaction_IDs: ₹${accountDupeVolume.get(acc).toLocaleString("en-IN")}`);
+    }
+  });
+});

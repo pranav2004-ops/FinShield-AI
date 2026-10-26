@@ -1,0 +1,62 @@
+{
+  "timestamp": "2026-10-26T05:38:31.493Z",
+  "gitCommit": "HEAD",
+  "configActuallyInUse": {
+    "reportingLimit": 100000,
+    "upperBound": 100000,
+    "hardLowerBound": 90000,
+    "softLowerBound": 70000,
+    "minRepetition": 2,
+    "maxStructuringWeight": 14,
+    "actualPointsAwarded": {
+      "hardStructuring": 14,
+      "softStructuring": 11
+    }
+  },
+  "reconciliationFindings": {
+    "explanation_45k_50k_band": "SUPERSEDED AND FALSE. The '45k-50k' band reported in Stage 2f was an unverified narrative invention written into markdown. No code or config in FinShield-AI has ever defined a 45k-50k structuring band. The real config uses hardLowerBound=90,000, softLowerBound=70,000, upperBound=100,000.",
+    "explanation_point_values": "SUPERSEDED AND FALSE. Stage 2f claimed structuring awarded '+30 points'. In reality, config.weights.structuring.max is 14 points. Hard structuring awards 14 points; soft structuring awards 11 points (Math.round(14 * 0.8)). The +30 claim was fabricated in markdown."
+  },
+  "totalNewlyFlaggedAt30": 3,
+  "newlyFlaggedAccounts": [
+    {
+      "realId": "ACC-696823629705",
+      "alias": "ANON-ACC-001",
+      "scoreBefore": 26,
+      "scoreAfter": 37,
+      "delta": 11,
+      "structuringPoints": 11,
+      "realReasonString": "2 transactions in soft structuring sub-band (₹70,000–₹99,999, amounts: ₹91,545, ₹79,798) — suspected sub-threshold evasion.",
+      "amountsObserved": [
+        91544.72,
+        79798.17
+      ]
+    },
+    {
+      "realId": "ACC-605016639718",
+      "alias": "ANON-ACC-002",
+      "scoreBefore": 26,
+      "scoreAfter": 37,
+      "delta": 11,
+      "structuringPoints": 11,
+      "realReasonString": "2 transactions in soft structuring sub-band (₹70,000–₹99,999, amounts: ₹81,017, ₹72,703) — suspected sub-threshold evasion.",
+      "amountsObserved": [
+        81017.47,
+        72702.8
+      ]
+    },
+    {
+      "realId": "ACC-877756979498",
+      "alias": "ANON-ACC-003",
+      "scoreBefore": 26,
+      "scoreAfter": 37,
+      "delta": 11,
+      "structuringPoints": 11,
+      "realReasonString": "2 transactions in soft structuring sub-band (₹70,000–₹99,999, amounts: ₹75,349, ₹85,091) — suspected sub-threshold evasion.",
+      "amountsObserved": [
+        75348.93,
+        85091.1
+      ]
+    }
+  ]
+}

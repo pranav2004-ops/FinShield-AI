@@ -1,0 +1,292 @@
+{
+  "timestamp": "2026-10-26T05:37:54.563Z",
+  "gitCommit": "HEAD",
+  "environment": {
+    "node": "v22.19.0",
+    "platform": "win32",
+    "timezone": "Asia/Calcutta"
+  },
+  "gitCheckoutStatus": "Not reproduced from historical commit checkout because git log contains only 85356f3 and a8e49c1; reproduced by running the exact contractual code logic.",
+  "dataset": {
+    "path": "D:\\FinShield-AI\\Proposed_Data_Randomized_Final\\merged_hackathon_dataset.csv",
+    "totalRows": 405204,
+    "totalAccounts": 627986
+  },
+  "summaryTiers": {
+    "phase1_corrected": {
+      "30": 858,
+      "40": 19,
+      "50": 3,
+      "60": 3
+    },
+    "prefix_naive": {
+      "30": 106854,
+      "40": 20766,
+      "50": 445,
+      "60": 14
+    },
+    "delta": {
+      "30": 105996,
+      "40": 20747,
+      "50": 442,
+      "60": 11
+    }
+  },
+  "reconciliationFindings": {
+    "finding_a_legitimate_50_59_claim": "SUPERSEDED AND FALSE. Earlier report claimed 11 accounts had legitimate baseline scores of 50-59. In reality, without night hours, those 11 accounts scored between 27 and 45. Exactly 3 accounts score >=50 in the entire dataset (the 3 hubs).",
+    "finding_b_night_points_weight": "CONFIRMED AS +22 POINTS. In config.js and signals.js, nightActivity max weight is 22. When UTC-midnight dates were evaluated in IST (UTC+5:30), hour 5:30 AM caused 100% night ratio (>0.7), awarding exactly +22 points. The figure +8 in earlier transcripts was a confusion with txCount or fanIn max weight (+8)."
+  },
+  "elevatedAccountsTotal": 14,
+  "elevatedAccounts": [
+    {
+      "id": "ACC-706712176758",
+      "scoreWithoutHours": 100,
+      "scoreWithNaiveHours": 100,
+      "delta": 0,
+      "signalsWithoutHours": [
+        "roundAmounts:8",
+        "mulePattern:14",
+        "fanOut:14",
+        "fanIn:8",
+        "volumeShare:5",
+        "txCount:8"
+      ],
+      "signalsWithNaiveHours": [
+        "nightActivity:22",
+        "roundAmounts:8",
+        "highVelocity:16",
+        "mulePattern:14",
+        "fanOut:14",
+        "fanIn:8",
+        "volumeShare:5",
+        "txCount:8"
+      ],
+      "nightPointsReceived": 22
+    },
+    {
+      "id": "ACC-692975286269",
+      "scoreWithoutHours": 100,
+      "scoreWithNaiveHours": 100,
+      "delta": 0,
+      "signalsWithoutHours": [
+        "roundAmounts:14",
+        "mulePattern:14",
+        "fanOut:14",
+        "fanIn:8",
+        "volumeShare:2",
+        "txCount:8"
+      ],
+      "signalsWithNaiveHours": [
+        "nightActivity:22",
+        "roundAmounts:14",
+        "highVelocity:16",
+        "mulePattern:14",
+        "fanOut:14",
+        "fanIn:8",
+        "volumeShare:2",
+        "txCount:8"
+      ],
+      "nightPointsReceived": 22
+    },
+    {
+      "id": "ACC-766841036560",
+      "scoreWithoutHours": 99,
+      "scoreWithNaiveHours": 100,
+      "delta": 1,
+      "signalsWithoutHours": [
+        "mulePattern:14",
+        "fanOut:14",
+        "fanIn:8",
+        "volumeShare:4",
+        "txCount:8"
+      ],
+      "signalsWithNaiveHours": [
+        "nightActivity:22",
+        "highVelocity:16",
+        "mulePattern:14",
+        "fanOut:14",
+        "fanIn:8",
+        "volumeShare:4",
+        "txCount:8"
+      ],
+      "nightPointsReceived": 22
+    },
+    {
+      "id": "ACC-4227203028744284390794731329",
+      "scoreWithoutHours": 45,
+      "scoreWithNaiveHours": 67,
+      "delta": 22,
+      "signalsWithoutHours": [
+        "roundAmounts:14",
+        "txCount:2"
+      ],
+      "signalsWithNaiveHours": [
+        "nightActivity:22",
+        "roundAmounts:14",
+        "txCount:2"
+      ],
+      "nightPointsReceived": 22
+    },
+    {
+      "id": "ACC-3565125445984284390794731329",
+      "scoreWithoutHours": 45,
+      "scoreWithNaiveHours": 67,
+      "delta": 22,
+      "signalsWithoutHours": [
+        "roundAmounts:14",
+        "txCount:2"
+      ],
+      "signalsWithNaiveHours": [
+        "nightActivity:22",
+        "roundAmounts:14",
+        "txCount:2"
+      ],
+      "nightPointsReceived": 22
+    },
+    {
+      "id": "ACC-1424904596874284390794731329",
+      "scoreWithoutHours": 45,
+      "scoreWithNaiveHours": 67,
+      "delta": 22,
+      "signalsWithoutHours": [
+        "roundAmounts:14",
+        "txCount:2"
+      ],
+      "signalsWithNaiveHours": [
+        "nightActivity:22",
+        "roundAmounts:14",
+        "txCount:2"
+      ],
+      "nightPointsReceived": 22
+    },
+    {
+      "id": "ACC-5472827778404284390794731329",
+      "scoreWithoutHours": 45,
+      "scoreWithNaiveHours": 67,
+      "delta": 22,
+      "signalsWithoutHours": [
+        "roundAmounts:14",
+        "txCount:2"
+      ],
+      "signalsWithNaiveHours": [
+        "nightActivity:22",
+        "roundAmounts:14",
+        "txCount:2"
+      ],
+      "nightPointsReceived": 22
+    },
+    {
+      "id": "ACC-9417477860359528304216823700",
+      "scoreWithoutHours": 43,
+      "scoreWithNaiveHours": 65,
+      "delta": 22,
+      "signalsWithoutHours": [
+        "roundAmounts:14",
+        "txCount:2"
+      ],
+      "signalsWithNaiveHours": [
+        "nightActivity:22",
+        "roundAmounts:14",
+        "txCount:2"
+      ],
+      "nightPointsReceived": 22
+    },
+    {
+      "id": "ACC-4410407983619528304216823700",
+      "scoreWithoutHours": 43,
+      "scoreWithNaiveHours": 65,
+      "delta": 22,
+      "signalsWithoutHours": [
+        "roundAmounts:14",
+        "txCount:2"
+      ],
+      "signalsWithNaiveHours": [
+        "nightActivity:22",
+        "roundAmounts:14",
+        "txCount:2"
+      ],
+      "nightPointsReceived": 22
+    },
+    {
+      "id": "ACC-6777649660172859513989632269",
+      "scoreWithoutHours": 43,
+      "scoreWithNaiveHours": 65,
+      "delta": 22,
+      "signalsWithoutHours": [
+        "roundAmounts:14",
+        "txCount:2"
+      ],
+      "signalsWithNaiveHours": [
+        "nightActivity:22",
+        "roundAmounts:14",
+        "txCount:2"
+      ],
+      "nightPointsReceived": 22
+    },
+    {
+      "id": "ACC-0021",
+      "scoreWithoutHours": 27,
+      "scoreWithNaiveHours": 65,
+      "delta": 38,
+      "signalsWithoutHours": [
+        "fanIn:4",
+        "txCount:8"
+      ],
+      "signalsWithNaiveHours": [
+        "nightActivity:22",
+        "highVelocity:16",
+        "fanIn:4",
+        "txCount:8"
+      ],
+      "nightPointsReceived": 22
+    },
+    {
+      "id": "ACC-3874693256049705918005400699",
+      "scoreWithoutHours": 41,
+      "scoreWithNaiveHours": 63,
+      "delta": 22,
+      "signalsWithoutHours": [
+        "roundAmounts:14",
+        "txCount:2"
+      ],
+      "signalsWithNaiveHours": [
+        "nightActivity:22",
+        "roundAmounts:14",
+        "txCount:2"
+      ],
+      "nightPointsReceived": 22
+    },
+    {
+      "id": "ACC-5063662884967137567730124289",
+      "scoreWithoutHours": 39,
+      "scoreWithNaiveHours": 61,
+      "delta": 22,
+      "signalsWithoutHours": [
+        "roundAmounts:14",
+        "txCount:2"
+      ],
+      "signalsWithNaiveHours": [
+        "nightActivity:22",
+        "roundAmounts:14",
+        "txCount:2"
+      ],
+      "nightPointsReceived": 22
+    },
+    {
+      "id": "ACC-6614975787807852667884545433",
+      "scoreWithoutHours": 39,
+      "scoreWithNaiveHours": 61,
+      "delta": 22,
+      "signalsWithoutHours": [
+        "roundAmounts:14",
+        "txCount:2"
+      ],
+      "signalsWithNaiveHours": [
+        "nightActivity:22",
+        "roundAmounts:14",
+        "txCount:2"
+      ],
+      "nightPointsReceived": 22
+    }
+  ]
+}

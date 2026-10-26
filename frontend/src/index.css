@@ -1,0 +1,12 @@
+/* MuleMind global styles are injected by App.jsx via a <style> tag at runtime.
+   This file is intentionally minimal. Do not add conflicting base styles here. */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}

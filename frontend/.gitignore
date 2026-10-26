@@ -1,0 +1,31 @@
+# FinShield-AI — Dependencies and build outputs
+node_modules/
+dist/
+dist-ssr/
+
+# Local environment variables (never commit keys)
+.env
+.env.local
+.env.*.local
+
+# Uploaded or test data files (treat as sensitive)
+*.csv
+*.xlsx
+*.xls
+uploads/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*c:\Users\PC\OneDrive\Documents\one drive\OneDrive\Desktop\Proposed_Data_Randomized_Final-20261022T164156Z-1-001\Proposed_Data_Randomized_Final
+*.log
+
+# Editor / OS artifacts
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+.idea/
+
+# Vite cache
+.vite/
